@@ -4,7 +4,7 @@ import { useState } from "react";
 import FretEditor from "./FretEditor";
 import type { ChordStore, Spelling } from "./useChordStore";
 import { type Fingering, formatFingering, parseFingering } from "@/lib/music";
-import { type DotLabel, THEMES } from "@/lib/diagram";
+import { type DotLabel, ROTATION_LABELS, rotate, THEMES } from "@/lib/diagram";
 import { type ExportLayout, LAYOUT_LABELS, renderLayout } from "@/lib/compose";
 import { copyPng, downloadPng, downloadSvg, slugify } from "@/lib/export";
 import { noteLabel, staffNotes } from "@/lib/staff";
@@ -162,6 +162,21 @@ export function PreviewPanel({ store, layouts }: { store: ChordStore; layouts: E
           </select>
         </div>
       )}
+      <div className="rotate-row" role="group" aria-label="Rotate chord box">
+        <span className="rotate-label">Rotate</span>
+        <button type="button" title="Rotate 90° counter-clockwise" aria-label="Rotate 90 degrees counter-clockwise" onClick={() => store.setRotation(rotate(store.rotation, -1))}>
+          ↺
+        </button>
+        <button type="button" title="Rotate 90° clockwise" aria-label="Rotate 90 degrees clockwise" onClick={() => store.setRotation(rotate(store.rotation, 1))}>
+          ↻
+        </button>
+        {store.rotation !== 0 && (
+          <button type="button" className="link" onClick={() => store.setRotation(0)}>
+            Reset
+          </button>
+        )}
+        <span className="rotate-state">{ROTATION_LABELS[store.rotation]}</span>
+      </div>
       <div className={`stage ${transparent ? "checker" : ""} ${transparent && darkInk ? "checker-dark" : ""}`}>
         <div
           className="diagram"

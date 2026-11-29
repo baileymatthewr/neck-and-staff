@@ -16,7 +16,7 @@ import {
   prefersFlats,
   soundingNotes,
 } from "@/lib/music";
-import { DEFAULT_OPTIONS, type DiagramOptions, type DotLabel, THEMES } from "@/lib/diagram";
+import { DEFAULT_OPTIONS, type DiagramOptions, type DotLabel, parseRotation, type Rotation, THEMES } from "@/lib/diagram";
 import { type Accidental, type StaffNote, type StaffOptions, chordSpelling } from "@/lib/staff";
 import { formatNotes, parseNotes } from "@/lib/notation";
 import type { ExportLayout } from "@/lib/compose";
@@ -65,6 +65,7 @@ export function useChordStore() {
   const [highlightRoot, setHighlightRoot] = useState(false);
   const [inlays, setInlays] = useState(true);
   const [leftHanded, setLeftHanded] = useState(false);
+  const [rotation, setRotation] = useState<Rotation>(0);
   const [themeKey, setThemeKey] = useState("classic");
   const [spelling, setSpelling] = useState<Spelling>("auto");
 
@@ -99,6 +100,7 @@ export function useChordStore() {
     if (c) setChordSearch(c);
     const v = params.get("v") as Tab | null;
     if (v && TABS.includes(v)) setTab(v);
+    setRotation(parseRotation(params.get("rot")));
     const nn = parseNotes(params.get("n") ?? "");
     if (nn && nn.length) {
       setNotes(nn);
@@ -115,8 +117,9 @@ export function useChordStore() {
     if (notes.length) params.set("n", formatNotes(notes));
     if (chordSearch.trim()) params.set("c", chordSearch.trim());
     if (!isStandard(tuning)) params.set("tune", formatTuningParam(tuning));
+    if (rotation) params.set("rot", String(rotation));
     window.history.replaceState(null, "", `?${params.toString()}`);
-  }, [tab, frets, title, titleAuto, notes, chordSearch, tuning]);
+  }, [tab, frets, title, titleAuto, notes, chordSearch, tuning, rotation]);
 
   // ---- Derived ----
   const matches = useMemo(() => identifyChord(frets, tuning), [frets, tuning]);
@@ -153,6 +156,7 @@ export function useChordStore() {
     bottomLabel,
     barre,
     leftHanded,
+    rotation,
     highlightRoot,
     inlays,
     root: match?.root ?? null,
@@ -263,6 +267,8 @@ export function useChordStore() {
     setInlays,
     leftHanded,
     setLeftHanded,
+    rotation,
+    setRotation,
     themeKey,
     setThemeKey,
     spelling,
