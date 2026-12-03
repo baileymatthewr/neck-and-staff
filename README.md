@@ -16,6 +16,8 @@ The site has three sections: `/` (home, with a short history of the guitar), `/c
 
 The **Piano Exercises for Guitar** section (`/piano-exercises`) adapts keyboard voice-leading drills. The first, `/piano-exercises/one-four-five`, plays I, IV and V as close triads on strings 4-3-2 (D, G, B), choosing each next grip with the least movement (common tone held, other notes moving a step). There's one row per inversion of the I chord, in any major key and for I–IV–V–I, I–IV–I–V–I or I–V–IV–I, with each string's movement shown between the grips.
 
+The **Harmonic Series** page (`/harmonic-series`) explains the series with a jump rope: the nut and bridge hold the string still, and a light fingertip at a node is a friend holding the middle, so the string can only swing in whole numbers of loops. Pick a string and a harmonic (1–16) to watch the string swing (drawn to scale, frets where they really fall), see which nodes sound that harmonic and where they land on the neck, see the series on the grand staff with each harmonic's cents against equal temperament, and hear the harmonic next to its fretted note. Below that are steps for finding the harmonics yourself on one string (including the paper-rider experiment), and a short history: Pythagoras and the monochord ratios (and why the blacksmith legend can't be right), then Mersenne, Wallis and Sauveur, who found that one string sounds all those ratios at once. Settings are saved in the address (`string=6&h=5`). The logic is in `lib/harmonics.ts`.
+
 ```bash
 npm install
 npm run dev        # http://localhost:3000

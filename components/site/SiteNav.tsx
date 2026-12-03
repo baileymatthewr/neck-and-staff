@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/chord-box", label: "Chord Box Maker" },
   { href: "/barry-harris", label: "Barry Harris Diminished" },
   { href: "/piano-exercises", label: "Piano for Guitar" },
+  { href: "/harmonic-series", label: "Harmonic Series" },
   { href: "/about", label: "About" },
 ];
 

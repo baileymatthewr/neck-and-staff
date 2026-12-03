@@ -17,6 +17,11 @@ const MODULES = [
     title: "Piano Exercises for Guitar",
     text: "Keyboard voice-leading exercises on the fretboard, starting with I–IV–V as tight triads that barely move.",
   },
+  {
+    href: "/harmonic-series",
+    title: "The Harmonic Series",
+    text: "Watch one string swing in loops like a jump rope, see where its still points fall on the neck, and learn to find every harmonic yourself.",
+  },
 ];
 
 // Before the site had pages, the Chord Box Maker lived at "/". Send old links there.
