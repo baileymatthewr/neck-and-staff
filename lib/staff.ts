@@ -32,7 +32,8 @@ export interface StaffOptions {
 export const LETTERS = ["C", "D", "E", "F", "G", "A", "B"] as const;
 const LETTER_INDEX: Record<string, number> = { C: 0, D: 1, E: 2, F: 3, G: 4, A: 5, B: 6 };
 const LETTER_PC = [0, 2, 4, 5, 7, 9, 11];
-export type Accidental = "" | "#" | "b";
+/** "x" is a double sharp (only produced by key spelling, e.g. F𝄪 in G♯ harmonic minor). */
+export type Accidental = "" | "#" | "b" | "x";
 
 /** Middle C (C4) and above go on the treble staff. */
 export const MIDDLE_C_STEP = 28;
@@ -41,7 +42,7 @@ export const MIDDLE_C_STEP = 28;
 export function spelledNote(letter: string, accidental: Accidental, octave: number): StaffNote {
   const idx = LETTER_INDEX[letter];
   const step = octave * 7 + idx;
-  const midi = (octave + 1) * 12 + LETTER_PC[idx] + (accidental === "#" ? 1 : accidental === "b" ? -1 : 0);
+  const midi = (octave + 1) * 12 + LETTER_PC[idx] + (accidental === "#" ? 1 : accidental === "x" ? 2 : accidental === "b" ? -1 : 0);
   return { midi, letter, accidental, octave, step, staff: step >= MIDDLE_C_STEP ? "treble" : "bass" };
 }
 
@@ -58,7 +59,7 @@ export function noteLabel(nt: StaffNote): string {
 export interface StaffNote {
   midi: number;
   letter: string;
-  accidental: "" | "#" | "b";
+  accidental: Accidental;
   octave: number;
   /** Diatonic step: octave * 7 + letter index (C4 = 28). */
   step: number;
@@ -93,7 +94,7 @@ export function chordSpelling(root: number, rootName: string, suffix: string, pr
 export function spellNote(midi: number, preferFlats: boolean, pcNames?: string[]): StaffNote {
   const name = pcNames?.[midi % 12] ?? pitchClassName(midi % 12, preferFlats);
   const letter = name[0];
-  const accidental = (name.slice(1) as "" | "#" | "b") || "";
+  const accidental = (name.slice(1) as Accidental) || "";
   // B♯ belongs to the octave below its sounding C; C♭ to the octave above its sounding B.
   const octave = Math.floor(midi / 12) - 1 + (name === "Cb" ? 1 : name === "B#" ? -1 : 0);
   return {
@@ -194,6 +195,19 @@ function sharp(x: number, y: number, ink: string): string {
     `<path d="M${n(x - 3.6)} ${n(y - 1.3)}L${n(x + 3.6)} ${n(y - 3.7)}V${n(y - 1.9)}L${n(x - 3.6)} ${n(y + 0.5)}Z` +
     `M${n(x - 3.6)} ${n(y + 3.7)}L${n(x + 3.6)} ${n(y + 1.3)}V${n(y + 3.1)}L${n(x - 3.6)} ${n(y + 5.5)}Z" fill="${ink}"/>`
   );
+}
+
+/** Double sharp: a small solid X. */
+function doubleSharp(x: number, y: number, ink: string): string {
+  const d = 2.9;
+  return (
+    `<path d="M${n(x - d)} ${n(y - d)}L${n(x + d)} ${n(y + d)}M${n(x + d)} ${n(y - d)}L${n(x - d)} ${n(y + d)}" stroke="${ink}" stroke-width="1.3" stroke-linecap="round"/>` +
+    [[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([sx, sy]) => `<circle cx="${n(x + sx * d)}" cy="${n(y + sy * d)}" r="1.15" fill="${ink}"/>`).join("")
+  );
+}
+
+function accidentalGlyph(acc: Accidental, x: number, y: number, ink: string): string {
+  return acc === "#" ? sharp(x, y, ink) : acc === "x" ? doubleSharp(x, y, ink) : acc === "b" ? flat(x, y, ink) : "";
 }
 
 function flat(x: number, y: number, ink: string): string {
@@ -340,7 +354,7 @@ export function renderStaffBody(frets: Fingering, opts: StaffOptions): StaffBody
       columns[col].push(nt.step);
       const x = NOTE_X - HEAD_RX - 6 - col * 9;
       const y = yForStep(nt.step, staff);
-      parts.push(nt.accidental === "#" ? sharp(x, y, ink) : flat(x, y, ink));
+      parts.push(accidentalGlyph(nt.accidental, x, y, ink));
     }
 
     group.forEach((nt, i) => {
@@ -362,8 +376,7 @@ export function ghostNoteMarkup(nt: StaffNote, ink: string): string {
       `<line x1="${n(NOTE_X - HEAD_RX - 3)}" y1="${n(ly)}" x2="${n(NOTE_X + HEAD_RX + 3)}" y2="${n(ly)}" stroke="${ink}" stroke-width="0.9"/>`,
     );
   }
-  if (nt.accidental === "#") parts.push(sharp(NOTE_X - HEAD_RX - 6, y, ink));
-  if (nt.accidental === "b") parts.push(flat(NOTE_X - HEAD_RX - 6, y, ink));
+  if (nt.accidental) parts.push(accidentalGlyph(nt.accidental, NOTE_X - HEAD_RX - 6, y, ink));
   parts.push(wholeNote(NOTE_X, y, ink));
   return parts.join("");
 }
@@ -425,8 +438,7 @@ export function renderSequenceSvg(
       );
     }
     const c = colorOf(i);
-    if (nt.accidental === "#") parts.push(sharp(x - HEAD_RX - 6, y, c));
-    if (nt.accidental === "b") parts.push(flat(x - HEAD_RX - 6, y, c));
+    if (nt.accidental) parts.push(accidentalGlyph(nt.accidental, x - HEAD_RX - 6, y, c));
     parts.push(wholeNote(x, y, c));
   });
   const svg =

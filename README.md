@@ -14,7 +14,11 @@ The site has three sections: `/` (home, with a short history of the guitar), `/c
 
 `/about` explains why the site uses standard sheet music (the grand staff at concert pitch) rather than tablature.
 
+The **Triads** page (`/triads`) explains triads, the triads of a key, inversions, and close vs. open voicings, then shows the seven triads of any major, natural minor or harmonic minor key (all fifteen key signatures, spelled correctly, double sharps included). Close triads go on strings 3-2-1, 4-3-2, 5-4-3 or 6-5-4. Open triads (the middle note up an octave) go on sets that skip a string: 4-2-1, 6-4-3, 4-3-1, 5-4-2 or 6-5-3. Show each chord's three inversions climbing the neck, or walk up the scale in one inversion. Optional notation; every grip opens in the Chord Box Maker. Settings are saved in the address. The logic is in `lib/triads.ts`.
+
 The **Piano Exercises for Guitar** section (`/piano-exercises`) adapts keyboard voice-leading drills. The first, `/piano-exercises/one-four-five`, plays I, IV and V as close triads on strings 4-3-2 (D, G, B), choosing each next grip with the least movement (common tone held, other notes moving a step). There's one row per inversion of the I chord, in any major key and for I–IV–V–I, I–IV–I–V–I or I–V–IV–I, with each string's movement shown between the grips.
+
+The **History** page (`/history`) tells how Les Paul (the Log, 1941) and Leo Fender (Esquire/Broadcaster 1950, Telecaster, Stratocaster 1954) each arrived at the solid-body electric guitar, after the Frying Pan and the ES-150, while luthiers kept refining the acoustic guitar: Spain (Ramírez, Santos Hernández, Hauser for Segovia, Fleta), Russia (the seven-string open-G guitar, Sychra, Krasnoshchekov), Brazil (the violão de sete cordas, Dino 7 Cordas, Di Giorgio, Brazilian rosewood) and the US (Martin, Gibson archtops, Manuel Velázquez). A side-by-side timeline and sources are at the end. The home page keeps its short history.
 
 The **Harmonic Series** page (`/harmonic-series`) explains the series with a jump rope: the nut and bridge hold the string still, and a light fingertip at a node is a friend holding the middle, so the string can only swing in whole numbers of loops. Pick a string and a harmonic (1–16) to watch the string swing (drawn to scale, frets where they really fall), see which nodes sound that harmonic and where they land on the neck, see the series on the grand staff with each harmonic's cents against equal temperament, and hear the harmonic next to its fretted note. Below that are steps for finding the harmonics yourself on one string (including the paper-rider experiment), and a short history: Pythagoras and the monochord ratios (and why the blacksmith legend can't be right), then Mersenne, Wallis and Sauveur, who found that one string sounds all those ratios at once. Settings are saved in the address (`string=6&h=5`). The logic is in `lib/harmonics.ts`.
 
@@ -27,7 +31,9 @@ npm run typecheck
 
 ## Using it
 
-There are four tabs, and they all share the same current chord.
+The header groups the pages by topic: **Chord Box Maker**, then menus for **Chords & Scales** (Triads & Inversions, Barry Harris Diminished), **Exercises** (Piano for Guitar) and **Science & History** (the Harmonic Series, and A History of the Guitar), then **About**. On narrow screens it folds into a single Menu button. The home page lists its cards under the same groups. Both read from `components/site/siteMap.ts`, so a new page only needs adding there.
+
+The Chord Box Maker has four tabs, and they all share the same current chord.
 
 ### Tuning
 - Every tab has a **Tuning** bar. Standard (E A D G B E) is the default. Pick a preset (half or whole step down, Drop D, Double drop D, Drop C, DADGAD, Open D, G, E, A or C), or set each string's open note yourself, from a fifth below to a fourth above its standard note.

@@ -8,7 +8,11 @@ import { renderLayout } from "@/lib/compose";
 export const DIM_COLORS = { ...DEFAULT_OPTIONS.colors, dot: "#c2410c", dotText: "#ffffff" };
 
 export function display(name: string): string {
-  return name.replace(/b(?=\d|°|m|$|\/)/g, "♭").replace(/([A-G])#/g, "$1♯").replace(/([A-G])b/g, "$1♭");
+  return name
+    .replace(/b(?=\d|°|m|$|\/)/g, "♭")
+    .replace(/([A-G])#/g, "$1♯")
+    .replace(/([A-G])x/g, "$1𝄪")
+    .replace(/([A-G])b/g, "$1♭");
 }
 
 export function diagramOpts(frets: Fingering, title: string, pcNames: string[], dim: boolean): DiagramOptions {

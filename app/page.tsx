@@ -1,28 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { SITE_SECTIONS } from "@/components/site/siteMap";
 
-const MODULES = [
-  {
-    href: "/chord-box",
-    title: "Chord Box Maker",
-    text: "Build chord diagrams by clicking the neck, typing a shape, writing notes on the grand staff or typing a chord name, then download them as images.",
-  },
-  {
-    href: "/barry-harris",
-    title: "Barry Harris Diminished",
-    text: "Pick a key and see Barry Harris's sixth- and seventh-diminished scales harmonised as playable grips across the whole neck.",
-  },
-  {
-    href: "/piano-exercises",
-    title: "Piano Exercises for Guitar",
-    text: "Keyboard voice-leading exercises on the fretboard, starting with I–IV–V as tight triads that barely move.",
-  },
-  {
-    href: "/harmonic-series",
-    title: "The Harmonic Series",
-    text: "Watch one string swing in loops like a jump rope, see where its still points fall on the neck, and learn to find every harmonic yourself.",
-  },
-];
 
 // Before the site had pages, the Chord Box Maker lived at "/". Send old links there.
 const CHORD_BOX_PARAMS = ["f", "t", "v", "n", "c"];
@@ -36,7 +15,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   }
   return (
     <main className="page home">
-      <section className="home-hero">
+      <section className="home-hero" id="history">
         <h1>
           Six strings, <span>five centuries</span>
         </h1>
@@ -51,15 +30,27 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         </p>
       </section>
 
-      <section className="modules" aria-label="Tools">
-        {MODULES.map((m) => (
-          <Link key={m.href} href={m.href} className="module-card">
-            <h2>{m.title}</h2>
-            <p>{m.text}</p>
-            <span className="module-go">Open →</span>
-          </Link>
-        ))}
-      </section>
+      {SITE_SECTIONS.map((section) => {
+        const cards = section.pages.filter((p) => p.text);
+        if (!cards.length) return null;
+        return (
+          <section key={section.id} className="home-section" aria-labelledby={`home-${section.id}`}>
+            <div className="home-section-head">
+              <h2 id={`home-${section.id}`}>{section.label}</h2>
+              <p>{section.intro}</p>
+            </div>
+            <div className="modules">
+              {cards.map((m) => (
+                <Link key={m.href} href={m.href} className="module-card">
+                  <h3>{m.label}</h3>
+                  <p>{m.text}</p>
+                  <span className="module-go">Open →</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        );
+      })}
 
       <p className="home-about">
         Why standard notation instead of tab? <Link href="/about">Read about the thinking behind this site →</Link>
