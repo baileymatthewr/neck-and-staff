@@ -447,3 +447,107 @@ export function renderSequenceSvg(
     `</svg>`;
   return { svg, width: width * scale, height: height * scale };
 }
+
+export interface LeadSheetEvent {
+  /** Notes sounding together, any order, each with its own colour. */
+  notes: { note: StaffNote; color: string }[];
+  /** Chord symbol above the staff (shown when given). */
+  label?: string;
+  /** Draw a barline before this event. */
+  bar?: boolean;
+}
+
+const LS_GAP = 40;
+const LS_BAR = 10;
+
+/**
+ * A row of chords on the grand staff, with chord symbols above, for melody-and-voices studies.
+ * Seconds inside a chord put the upper head beside the lower; accidentals step left when crowded.
+ */
+export function renderLeadSheetSvg(
+  events: LeadSheetEvent[],
+  colors: StaffColors,
+  scale = 1,
+): { svg: string; width: number; height: number } {
+  const { ink, background } = colors;
+  // x of each event.
+  const xs: number[] = [];
+  let x = SEQ_FIRST_X + 10;
+  events.forEach((ev, i) => {
+    if (ev.bar && i > 0) x += LS_BAR;
+    xs.push(x);
+    x += LS_GAP;
+  });
+  const width = x + 6;
+  const all = events.flatMap((ev) => ev.notes.map((p) => yForStep(p.note.step, p.note.staff)));
+  const minY = Math.min(TREBLE_TOP, ...all);
+  const maxY = Math.max(0, ...all);
+  const labelY = 14;
+  const pad = Math.max(0, labelY + 14 - (minY - HEAD_RY));
+  const height = Math.max(HEIGHT, maxY + HEAD_RY + 8) + pad;
+  const right = width - 10;
+  const parts: string[] = [];
+  if (background) parts.push(`<rect width="${n(width)}" height="${n(height)}" fill="${background}"/>`);
+  const g: string[] = [];
+  for (const top of [TREBLE_TOP, BASS_TOP]) {
+    for (let i = 0; i < 5; i++) {
+      const y = top + i * SPACE;
+      g.push(`<line x1="${LEFT}" y1="${y}" x2="${n(right)}" y2="${y}" stroke="${ink}" stroke-width="0.9"/>`);
+    }
+  }
+  const sysBottom = BASS_TOP + 4 * SPACE;
+  g.push(
+    `<line x1="${LEFT}" y1="${TREBLE_TOP}" x2="${LEFT}" y2="${sysBottom}" stroke="${ink}" stroke-width="1.2"/>`,
+    `<line x1="${n(right)}" y1="${TREBLE_TOP}" x2="${n(right)}" y2="${sysBottom}" stroke="${ink}" stroke-width="1.2"/>`,
+    brace(LEFT - 4, TREBLE_TOP, sysBottom, ink),
+    trebleClef(LEFT + 9, TREBLE_TOP + 3 * SPACE, ink),
+    bassClef(LEFT + 7, BASS_TOP + SPACE, ink),
+  );
+  events.forEach((ev, i) => {
+    const cx = xs[i];
+    if (ev.bar && i > 0) {
+      const bx = cx - LS_GAP / 2 - LS_BAR / 2 + 4;
+      g.push(`<line x1="${n(bx)}" y1="${TREBLE_TOP}" x2="${n(bx)}" y2="${sysBottom}" stroke="${ink}" stroke-width="0.9"/>`);
+    }
+    const sorted = [...ev.notes].sort((a, b) => a.note.step - b.note.step);
+    // Heads: a second above the previous head goes on the right.
+    const shifted: boolean[] = [];
+    sorted.forEach((p, k) => {
+      const prev = sorted[k - 1];
+      shifted.push(!!prev && !shifted[k - 1] && prev.note.staff === p.note.staff && p.note.step - prev.note.step === 1);
+    });
+    // Accidentals, top down, stepping left when within a sixth of the one above.
+    const accCol: number[] = Array(sorted.length).fill(0);
+    let lastStep: number | null = null;
+    let col = -1;
+    for (let k = sorted.length - 1; k >= 0; k--) {
+      if (!sorted[k].note.accidental) continue;
+      col = lastStep !== null && lastStep - sorted[k].note.step < 6 ? col + 1 : 0;
+      accCol[k] = col;
+      lastStep = sorted[k].note.step;
+    }
+    sorted.forEach((p, k) => {
+      const nt = p.note;
+      const y = yForStep(nt.step, nt.staff);
+      const hx = cx + (shifted[k] ? HEAD_RX * 2 - 1 : 0);
+      for (const st of ledgerSteps(nt.step, nt.staff)) {
+        const ly = yForStep(st, nt.staff);
+        g.push(`<line x1="${n(hx - HEAD_RX - 3)}" y1="${n(ly)}" x2="${n(hx + HEAD_RX + 3)}" y2="${n(ly)}" stroke="${ink}" stroke-width="0.9"/>`);
+      }
+      if (nt.accidental) g.push(accidentalGlyph(nt.accidental, cx - HEAD_RX - 6 - accCol[k] * 8, y, p.color));
+      g.push(wholeNote(hx, y, p.color));
+    });
+  });
+  parts.push(`<g transform="translate(0 ${n(pad)})">${g.join("")}</g>`);
+  events.forEach((ev, i) => {
+    if (!ev.label) return;
+    parts.push(
+      `<text x="${n(xs[i] - HEAD_RX)}" y="${labelY}" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="650" fill="${ink}">${ev.label.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`,
+    );
+  });
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${n(width * scale)}" height="${n(height * scale)}" viewBox="0 0 ${n(width)} ${n(height)}">` +
+    parts.join("") +
+    `</svg>`;
+  return { svg, width: width * scale, height: height * scale };
+}

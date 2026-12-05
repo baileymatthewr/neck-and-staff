@@ -62,7 +62,7 @@ export const SITE_SECTIONS: SiteSection[] = [
   {
     id: "exercises",
     label: "Exercises",
-    intro: "Ideas from other instruments, practised on guitar.",
+    intro: "Ways to practise: ideas from other instruments, and ways into a tune.",
     pages: [
       {
         href: "/piano-exercises",
@@ -70,6 +70,12 @@ export const SITE_SECTIONS: SiteSection[] = [
         short: "Keyboard voice leading on the fretboard",
         text: "Keyboard voice-leading exercises on the fretboard, starting with I–IV–V as tight triads that barely move.",
         sub: [{ href: "/piano-exercises/one-four-five", label: "I – IV – V on strings 4-3-2" }],
+      },
+      {
+        href: "/know-the-song",
+        label: "Really Knowing the Song",
+        short: "Kurt Rosenwinkel's two voices under the melody",
+        text: "Play a standard's melody with the same two chord tones under it all the way through, the way Kurt Rosenwinkel suggests, and find the rootless voicings that leave the bassist free.",
       },
     ],
   },
@@ -83,6 +89,12 @@ export const SITE_SECTIONS: SiteSection[] = [
         label: "The Harmonic Series",
         short: "One string, many notes: nodes like a jump rope",
         text: "Watch one string swing in loops like a jump rope, see where its still points fall on the neck, and learn to find every harmonic yourself.",
+      },
+      {
+        href: "/physics",
+        label: "Physics of the Instrument",
+        short: "Six kinds of guitar: reach, feel, top and volume",
+        text: "Classical, steel-string, archtop, Selmer-Maccaferri, semi-hollow and solid-body guitars compared: how high you can reach, how easy they are to play and adjust, what the top does, and how loud each is on its own.",
       },
       {
         href: "/history",

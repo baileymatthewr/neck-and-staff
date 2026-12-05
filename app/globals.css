@@ -1751,3 +1751,252 @@ button.link {
 .hi-timeline tbody tr:last-child td {
   border-bottom: 0;
 }
+
+/* ---------- Really knowing the song ---------- */
+.tv-article {
+  margin-bottom: 18px;
+}
+.tv {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.tv-controls {
+  display: grid;
+  gap: 10px;
+}
+.tv-controls .field {
+  margin-bottom: 0;
+}
+.tv-pairs {
+  flex-wrap: wrap;
+}
+.tv-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 4px 18px;
+}
+.tv-controls-row .field {
+  flex: 0 1 200px;
+}
+.tv-head p {
+  margin: -4px 0 12px;
+}
+.tv-line {
+  margin-bottom: 16px;
+}
+.tv-staff {
+  overflow-x: auto;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px;
+}
+.tv-staff svg {
+  display: block;
+  height: auto;
+}
+.tv-grips {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 2px 4px;
+}
+.tv-grips > * {
+  flex: 0 0 auto;
+}
+.tv-grips .bh-card {
+  width: 128px;
+}
+.tv-grips .tv-bar {
+  margin-left: 10px;
+}
+.tv-input p {
+  margin-top: -4px;
+}
+.tv-text {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  resize: vertical;
+}
+.tv-errors {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--accent);
+  font-size: 13.5px;
+}
+.tv-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.tv-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-bottom: 8px;
+}
+.tv-title .tr-h {
+  margin: 0;
+}
+
+/* ---------- Physics of the instrument ---------- */
+.ph-article {
+  margin-bottom: 20px;
+}
+.ph-compare {
+  margin: 6px 0 26px;
+}
+.ph-h2 {
+  font-size: 24px;
+  margin: 0 0 12px;
+}
+.ph-h3 {
+  font-size: 18px;
+  margin: 22px 0 10px;
+}
+.ph-table-wrap,
+.ph-chart-wrap {
+  overflow-x: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.ph-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.ph-table th,
+.ph-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.ph-table thead th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ph-table tbody th a {
+  color: var(--ink);
+  font-weight: 650;
+  text-decoration: none;
+}
+.ph-table tbody th a:hover {
+  color: var(--accent);
+}
+.ph-table tbody tr:last-child th,
+.ph-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.ph-example {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--muted);
+}
+.ph-muted {
+  color: var(--muted);
+}
+.ph-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+.ph-dots {
+  display: inline-flex;
+  gap: 3px;
+  vertical-align: middle;
+}
+.ph-dots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+}
+.ph-dots span.on {
+  background: var(--accent);
+}
+.ph-chart {
+  display: block;
+  width: 100%;
+  min-width: 640px;
+  height: auto;
+  padding: 6px 4px;
+}
+.ph-label {
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink, #1a1a1a);
+}
+.ph-axis {
+  font-size: 11px;
+  fill: var(--muted);
+}
+.ph-bar-text {
+  font-size: 11px;
+  font-weight: 700;
+  fill: #fff;
+}
+.ph-guitar {
+  margin-bottom: 16px;
+  scroll-margin-top: 16px;
+}
+.ph-guitar-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 10px;
+}
+.ph-guitar-head h2 {
+  margin: 0;
+  font-size: 21px;
+}
+.ph-guitar-head .ph-example {
+  display: inline;
+  font-size: 14px;
+}
+.ph-aspects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 14px 24px;
+  margin: 0;
+}
+.ph-aspects dt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+  margin-bottom: 4px;
+}
+.ph-aspects dd {
+  margin: 0;
+  line-height: 1.55;
+}
+.ph-table tbody th {
+  min-width: 170px;
+}
+.ph-table td:nth-child(4),
+.ph-table td:nth-child(5) {
+  min-width: 120px;
+}
