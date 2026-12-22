@@ -368,7 +368,7 @@ export function OptionsPanel({ store }: { store: ChordStore }) {
 
 // ---------------------------------------------------------------------------
 
-/** Grips and Integration share this layout; they differ in which images they produce. */
+/** The Grips tab: shape input, the box-plus-staff preview and export, and options. */
 export default function ChordBuilder({ store, layouts }: { store: ChordStore; layouts: ExportLayout[] }) {
   return (
     <div className="builder">

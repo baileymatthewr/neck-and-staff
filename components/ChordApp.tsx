@@ -7,10 +7,10 @@ import TuningControl from "./TuningControl";
 import { type Tab, useChordStore } from "./useChordStore";
 
 const TABS: { id: Tab; label: string; blurb: string }[] = [
-  { 
-    id: "grips", 
-    label: "Grips", 
-    blurb: "Build a chord box by clicking the neck or typing a shape." 
+  {
+    id: "grips",
+    label: "Grips",
+    blurb: "Build a grip by clicking the neck or typing a shape, and see its chord box and notation together in one image.",
   },
   {
     id: "notation",
@@ -21,11 +21,6 @@ const TABS: { id: Tab; label: string; blurb: string }[] = [
     id: "chord",
     label: "Chord Name",
     blurb: "Type a chord name to see grips for it, with the chord box and its grand-staff notation.",
-  },
-  { 
-    id: "integration", 
-    label: "Integration", 
-    blurb: "The grip and its notation together in one image." 
   },
 ];
 
@@ -55,7 +50,7 @@ export default function ChordApp() {
       <TuningControl store={store} />
 
       <div id={`panel-${store.tab}`} role="tabpanel" aria-labelledby={`tab-${store.tab}`}>
-        {store.tab === "grips" && <ChordBuilder store={store} layouts={["box"]} />}
+        {store.tab === "grips" && <ChordBuilder store={store} layouts={["side", "stacked", "staff"]} />}
         {store.tab === "notation" && <NotationView store={store} />}
         {store.tab === "chord" && (
           <div className="chord-page">
@@ -63,7 +58,6 @@ export default function ChordApp() {
             <PreviewPanel store={store} layouts={["side", "stacked"]} />
           </div>
         )}
-        {store.tab === "integration" && <ChordBuilder store={store} layouts={["side", "stacked", "staff"]} />}
       </div>
     </>
   );

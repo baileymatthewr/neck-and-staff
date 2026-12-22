@@ -272,11 +272,8 @@ export default function NotationView({ store }: { store: ChordStore }) {
               <span className="hint">
                 Current grip: <span className="mono">{currentKey}</span>
               </span>
-              <button type="button" onClick={() => goTo("grips")}>
-                Edit in Grips
-              </button>
-              <button type="button" className="primary" onClick={() => goTo("integration")}>
-                Open in Integration
+              <button type="button" className="primary" onClick={() => goTo("grips")}>
+                Open in Grips
               </button>
             </div>
           </>

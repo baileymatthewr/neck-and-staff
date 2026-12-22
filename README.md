@@ -37,17 +37,18 @@ npm run typecheck
 
 The header groups the pages by topic: **Chord Box Maker**, then menus for **Chords & Scales** (Triads & Inversions, Barry Harris Diminished), **Exercises** (Piano for Guitar, Really Knowing the Song) and **Science & History** (the Harmonic Series, Physics of the Instrument, and A History of the Guitar), then **About**. On narrow screens it folds into a single Menu button. The home page lists its cards under the same groups. Both read from `components/site/siteMap.ts`, so a new page only needs adding there.
 
-The Chord Box Maker has four tabs, and they all share the same current chord.
+The Chord Box Maker has three tabs, and they all share the same current chord.
 
 ### Tuning
 - Every tab has a **Tuning** bar. Standard (E A D G B E) is the default. Pick a preset (half or whole step down, Drop D, Double drop D, Drop C, DADGAD, Open D, G, E, A or C), or set each string's open note yourself, from a fifth below to a fourth above its standard note.
-- The tuning is shared: set it on Grips and it carries over to Notation, Chord Name and Integration, and changing it on any tab changes it everywhere. It's saved in the address (`tune=D2-A2-D3-G3-A3-D4`); links without it use standard.
+- The tuning is shared: set it on Grips and it carries over to Notation and Chord Name, and changing it on any tab changes it everywhere. It's saved in the address (`tune=D2-A2-D3-G3-A3-D4`); links without it use standard.
 - Everything follows the tuning: chord names, note labels, the clickable neck, the grand staff (down to A1), and the grip search in Notation and Chord Name.
 - Every chord box prints the tuning's open notes above the strings, standard included.
 - The shape presets on Grips are standard-tuning shapes, so they're hidden in other tunings.
 - The Barry Harris page always uses standard tuning.
 
 ### Grips
+- The preview shows the chord box and the grand staff together in one image: side by side, stacked, or staff only. If the grip plays exactly the notes you wrote in Notation, the staff keeps your spelling.
 - **Click the neck** to place a note. Click the same fret again to make that string open. The row above the nut switches a string between open (○) and muted (✕). The neck scrolls up to fret 24.
 - **Or type a shape**, low E → high e: `x32010`, or with separators once frets reach two digits: `x-10-12-12-11-10`.
 - The chord is **named automatically**, including slash chords and voicings without a 5th. Other readings appear as chips you can pick, or you can type your own name.
@@ -67,16 +68,12 @@ The Chord Box Maker has four tabs, and they all share the same current chord.
 - It **guesses the chord** and lists grips:
   - **Plays exactly these pitches**: one note per string, in the octaves you wrote.
   - **Other grips**: the same chord in any octaves, keeping your bass note where possible.
-- Click a grip to make it the current chord, then open it in Grips or Integration.
+- Click a grip to make it the current chord, then open it in Grips.
 
 ### Chord Name
 - Type a chord symbol to get grips for it, e.g. `A`, `A Maj 7`, `Am7`, `D#o7`, `Cø`, `E7#5`, `C7(b9,#11)`, `G13`, `C6/9`, `Csus4`, `B7/D#`. It shows the chord's notes and intervals. Notes a guitarist may leave out, such as the 5th of a 13 chord, are faded. Slash chords keep the bass note lowest when they can.
 - The best grip is shown straight away as a chord box beside its grand-staff notation, spelled from the chord (E7#5 shows B♯, not C). Click any other grip to switch, then download the image.
 - The image takes the name you typed. Editing the grip by hand elsewhere switches back to the detected name.
-
-### Integration
-- The chord box and the grand staff together in one image: side by side, stacked, or staff only.
-- If the grip plays exactly the notes you wrote in Notation, the staff keeps your spelling.
 
 ### Everywhere
 - With **Auto** note spelling, notes are spelled from the chord (C minor → E♭, E major → G♯).
@@ -105,9 +102,9 @@ The Chord Box Maker has four tabs, and they all share the same current chord.
 | `lib/export.ts` | Browser helpers: SVG → PNG via canvas, download, clipboard |
 | `components/useChordStore.ts` | Shared state for all three tabs, synced to the URL |
 | `components/ChordApp.tsx` | Tab bar |
-| `components/ChordBuilder.tsx` | Grips and Integration views (shape input, preview and export, options) |
+| `components/ChordBuilder.tsx` | The Grips view (shape input, preview and export, options) |
 | `components/ChordFinder.tsx`, `VoicingCard.tsx` | Find-by-name panel and grip thumbnails |
 | `components/NotationView.tsx`, `NotationStaff.tsx` | Notation tab and the clickable staff |
 | `components/FretEditor.tsx` | Clickable neck |
-| `components/TuningControl.tsx` | Tuning bar shared by the four tabs |
+| `components/TuningControl.tsx` | Tuning bar shared by the tabs |
 | `lib/*.test.ts` | `node:test` unit tests |

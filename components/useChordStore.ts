@@ -23,13 +23,13 @@ import type { ExportLayout } from "@/lib/compose";
 import type { Tuning } from "@/lib/music";
 import { STANDARD, formatTuningParam, isStandard, parseTuningParam } from "@/lib/tuning";
 
-export type Tab = "grips" | "notation" | "chord" | "integration";
+export type Tab = "grips" | "notation" | "chord";
 export type Spelling = "auto" | "sharps" | "flats";
 
-const TABS: Tab[] = ["grips", "notation", "chord", "integration"];
+const TABS: Tab[] = ["grips", "notation", "chord"];
 
 /**
- * All app state, shared by the three tabs so a chord built in one shows up in the others.
+ * All app state, shared by the tabs so a chord built in one shows up in the others.
  */
 export function useChordStore() {
   const searchParams = useSearchParams();
@@ -50,7 +50,7 @@ export function useChordStore() {
   // Spelling of the chord picked by name (E7#5 → B#), used while titleFromFinder holds.
   const [finderPcNames, setFinderPcNames] = useState<string[] | null>(null);
 
-  // ---- Tuning: shared by all four tabs, standard by default ----
+  // ---- Tuning: shared by all the tabs, standard by default ----
   const [tuning, setTuning] = useState<Tuning>(STANDARD);
 
   // ---- Chord finder ----
@@ -98,6 +98,7 @@ export function useChordStore() {
     if (tune) setTuning(tune);
     const c = params.get("c");
     if (c) setChordSearch(c);
+    // Old links with v=integration fall through to Grips, which took its place.
     const v = params.get("v") as Tab | null;
     if (v && TABS.includes(v)) setTab(v);
     setRotation(parseRotation(params.get("rot")));
