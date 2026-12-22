@@ -42,6 +42,9 @@ const LABEL_OPTIONS: { value: DotLabel; label: string }[] = [
 
 const EMPTY: Fingering = [null, null, null, null, null, null];
 
+/** Tallest the on-screen preview gets; exports are full size regardless. */
+const PREVIEW_MAX_H = "min(320px, 36vh)";
+
 // ---------------------------------------------------------------------------
 
 export function ShapeInput({ store }: { store: ChordStore }) {
@@ -150,6 +153,7 @@ export function PreviewPanel({ store, layouts }: { store: ChordStore; layouts: E
 
   return (
     <section className="panel preview-panel" aria-label="Preview">
+      <div className="preview-head">
       {layouts.length > 1 && (
         <div className="field inline">
           <label htmlFor="layout">Image</label>
@@ -177,35 +181,20 @@ export function PreviewPanel({ store, layouts }: { store: ChordStore; layouts: E
         )}
         <span className="rotate-state">{ROTATION_LABELS[store.rotation]}</span>
       </div>
+      </div>
       <div className={`stage ${transparent ? "checker" : ""} ${transparent && darkInk ? "checker-dark" : ""}`}>
         <div
           className="diagram"
-          style={{ width: preview.width * 0.8, maxWidth: "100%" }}
+          // Never taller than PREVIEW_MAX_H, so the export buttons stay in view.
+          style={{
+            width: `min(${Math.round(preview.width * 0.8)}px, calc(${PREVIEW_MAX_H} * ${(preview.width / preview.height).toFixed(4)}))`,
+            maxWidth: "100%",
+          }}
           dangerouslySetInnerHTML={{ __html: preview.svg.replace(/ width="[^"]+" height="[^"]+"/, ' width="100%"') }}
         />
       </div>
-      <p className="meta mono">
-        {formatFingering(frets)} · frets {win.start}–{win.start + win.count - 1} · {tuningName(store.tuning)}
-        {store.match ? ` · ${store.match.name}${store.match.omitsFifth ? " (no 5th)" : ""}` : ""}
-        {pitches && (
-          <>
-            <br />
-            {pitches}
-          </>
-        )}
-      </p>
 
       <div className="export">
-        <div className="field inline">
-          <label htmlFor="scale">PNG size</label>
-          <select id="scale" value={scale} onChange={(e) => store.setScale(Number(e.target.value))}>
-            {[1, 2, 3, 4, 6].map((s) => (
-              <option key={s} value={s}>
-                {s}× ({Math.round((exported.width / scale) * s)}×{Math.round((exported.height / scale) * s)})
-              </option>
-            ))}
-          </select>
-        </div>
         <div className="buttons">
           <button
             type="button"
@@ -231,10 +220,30 @@ export function PreviewPanel({ store, layouts }: { store: ChordStore; layouts: E
             Copy image
           </button>
         </div>
+        <div className="field inline">
+          <label htmlFor="scale">PNG size</label>
+          <select id="scale" value={scale} onChange={(e) => store.setScale(Number(e.target.value))}>
+            {[1, 2, 3, 4, 6].map((s) => (
+              <option key={s} value={s}>
+                {s}× ({Math.round((exported.width / scale) * s)}×{Math.round((exported.height / scale) * s)})
+              </option>
+            ))}
+          </select>
+        </div>
         <p className="status" role="status" aria-live="polite">
           {status ?? " "}
         </p>
       </div>
+      <p className="meta mono">
+        {formatFingering(frets)} · frets {win.start}–{win.start + win.count - 1} · {tuningName(store.tuning)}
+        {store.match ? ` · ${store.match.name}${store.match.omitsFifth ? " (no 5th)" : ""}` : ""}
+        {pitches && (
+          <>
+            <br />
+            {pitches}
+          </>
+        )}
+      </p>
     </section>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import TwoVoicesExplorer from "@/components/twoVoices/TwoVoicesExplorer";
+import JumpTo, { ToolAnchor } from "@/components/site/JumpTo";
 
 export const metadata: Metadata = {
   title: "Really Knowing the Song",
@@ -26,6 +27,7 @@ export default function KnowTheSongPage() {
           melody on top, and under it play the <strong>same two chord tones</strong> through the whole tune: the root and
           3rd of every chord, then the 3rd and 5th, the 3rd and 7th, the root and 7th, and so on.
         </p>
+        <JumpTo label="Go to the two-voice tool" />
 
         <h2>Why it works</h2>
         <p>
@@ -73,9 +75,11 @@ export default function KnowTheSongPage() {
         </p>
       </article>
 
-      <Suspense>
-        <TwoVoicesExplorer />
-      </Suspense>
+      <ToolAnchor label="Two-voice tool">
+        <Suspense>
+          <TwoVoicesExplorer />
+        </Suspense>
+      </ToolAnchor>
 
       <article className="about tv-article">
         <h2>How to practise it</h2>

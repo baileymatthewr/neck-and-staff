@@ -60,29 +60,46 @@ select {
 }
 
 /* ---------- Layout ---------- */
+.preview-panel {
+  position: sticky;
+  top: 16px;
+}
 .builder {
   display: grid;
   grid-template-columns: minmax(300px, 340px) minmax(300px, 1fr) minmax(240px, 280px);
   gap: 20px;
   align-items: start;
 }
+/* Two columns: the options stack under the shape in the left column, and the
+   preview takes the whole right column, so its pinned position never slides
+   over anything. */
 @media (max-width: 1060px) {
   .builder {
     grid-template-columns: minmax(300px, 340px) 1fr;
   }
-  .options-panel {
-    grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-    gap: 0 20px;
+  .builder > .preview-panel {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+  .builder > .options-panel {
+    grid-column: 1;
   }
 }
+/* One column: preview first, and not pinned, or it would cover the neck. */
 @media (max-width: 700px) {
   .builder {
     grid-template-columns: 1fr;
   }
-  .preview-panel {
+  .builder > .preview-panel {
+    grid-column: auto;
+    grid-row: auto;
     order: -1;
+  }
+  .builder > .options-panel {
+    grid-column: auto;
+  }
+  .preview-panel {
+    position: static;
   }
 }
 
@@ -91,10 +108,6 @@ select {
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 18px;
-}
-.preview-panel {
-  position: sticky;
-  top: 16px;
 }
 
 /* ---------- Form bits ---------- */
@@ -272,8 +285,9 @@ button.link {
   font-size: 18px;
 }
 .neck-scroll {
-  /* show ~15 frets, scroll for the rest */
-  max-height: calc(var(--cell-h) * 15 + 5px);
+  /* show 12 frets and a peek of the 13th, so it's clear the neck scrolls */
+  max-height: calc(var(--cell-h) * 12.5 + 5px);
+  position: relative; /* rows measure their offsetTop from here */
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
@@ -421,8 +435,8 @@ button.link {
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* lets the image shrink to fit instead of overflowing */
   place-items: center;
-  min-height: 360px;
-  padding: 28px;
+  min-height: 220px;
+  padding: 18px;
   border-radius: 8px;
   background: #f7f5f0;
   border: 1px dashed var(--line);
@@ -450,7 +464,45 @@ button.link {
   text-align: center;
   font-size: 12.5px;
   color: var(--muted);
-  margin: 10px 0 18px;
+  margin: 4px 0 0;
+}
+/* PNG size and the three buttons on one row, right under the image */
+.export {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+}
+.export .field.inline {
+  margin: 0;
+}
+.export .buttons {
+  flex: 1 1 100%;
+  flex-wrap: nowrap;
+}
+.export .buttons button {
+  flex: 1 1 0;
+  white-space: nowrap;
+}
+/* Image choice and Rotate share one line when there's room */
+.preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+  margin-bottom: 12px;
+}
+.preview-head .field.inline {
+  flex: 1 1 260px;
+  margin: 0;
+}
+.preview-head .rotate-row {
+  margin: 0;
+}
+.export .status {
+  flex: 1 1 auto;
+  margin: 0;
 }
 .export .buttons {
   display: flex;
@@ -909,10 +961,62 @@ button.link {
 .home-hero h1 span {
   color: var(--accent);
 }
+.home-lead {
+  font-size: 19px;
+  line-height: 1.55;
+  margin: 0 0 22px;
+}
+.home-start {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.home-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.home-btn:hover {
+  border-color: var(--accent);
+}
+.home-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.home-btn.primary:hover {
+  filter: brightness(1.08);
+}
+.home-story {
+  max-width: 760px;
+  margin: 40px 0 8px;
+  padding-top: 26px;
+  border-top: 1px solid var(--line);
+}
+.home-story h2 {
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+.home-story h2 span {
+  color: var(--accent);
+}
 .home-history {
   font-size: 17px;
   line-height: 1.6;
   margin: 0;
+}
+.home-story-more {
+  margin: 12px 0 0;
+}
+.home-story-more a {
+  color: var(--accent);
+  font-weight: 600;
 }
 .modules {
   display: grid;
@@ -1999,4 +2103,140 @@ button.link {
 .ph-table td:nth-child(4),
 .ph-table td:nth-child(5) {
   min-width: 120px;
+}
+
+/* "Go to the explorer" shortcut under a lesson's opening paragraph */
+.jump-to {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin: 4px 0 8px;
+  padding: 10px 14px;
+  background: var(--accent-soft);
+  border-radius: var(--radius);
+  font-size: 15px;
+}
+.jump-to-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+.jump-to-link:hover {
+  text-decoration: underline;
+}
+.jump-to-note {
+  color: var(--muted);
+}
+.tool-anchor,
+.ph-compare {
+  scroll-margin-top: 16px;
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* ---------- Site footer: Previous / Next, then a small site map ---------- */
+.site-footer {
+  margin-top: 8px;
+}
+.page-turn {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.page-turn-link {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-decoration: none;
+  color: var(--ink);
+}
+.page-turn-link:hover {
+  border-color: var(--accent);
+}
+.page-turn-link.next {
+  text-align: right;
+}
+.page-turn-dir {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.page-turn-title {
+  font-weight: 600;
+}
+.site-footer-map {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 20px 28px;
+  font-size: 14px;
+}
+.site-footer-brand p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.site-footer-name {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.site-footer-name span {
+  color: var(--accent);
+}
+.site-footer-col h2 {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--accent);
+}
+.site-footer-col ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-footer-col li {
+  margin: 0 0 6px;
+}
+.site-footer-map a {
+  color: var(--muted);
+  text-decoration: none;
+}
+.site-footer-map a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.site-footer-map .site-footer-name {
+  color: var(--ink);
+}
+.site-footer-col a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  .page-turn {
+    grid-template-columns: 1fr;
+  }
+  .page-turn-link.next {
+    text-align: left;
+  }
 }

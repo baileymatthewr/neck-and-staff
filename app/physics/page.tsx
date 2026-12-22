@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import JumpTo from "@/components/site/JumpTo";
 import Link from "next/link";
 import { GUITAR_TYPES, type GuitarType } from "@/lib/guitarTypes";
 
@@ -79,6 +80,7 @@ export default function PhysicsPage() {
           can hear. The answer shapes everything else: how the neck meets the body, how the strings are anchored, what
           you can adjust, and how loud the guitar is.
         </p>
+        <JumpTo label="Go to the side-by-side comparison" target="compare" />
 
         <h2>Two ways to make a string heard</h2>
         <p>
@@ -103,7 +105,7 @@ export default function PhysicsPage() {
         </p>
       </article>
 
-      <section className="ph-compare" aria-label="Side by side">
+      <section className="ph-compare" id="compare" aria-label="Side by side">
         <h2 className="ph-h2">Side by side</h2>
         <div className="ph-table-wrap">
           <table className="ph-table">

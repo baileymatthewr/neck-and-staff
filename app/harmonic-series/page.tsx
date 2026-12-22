@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import HarmonicExplorer from "@/components/harmonics/HarmonicExplorer";
+import JumpTo, { ToolAnchor } from "@/components/site/JumpTo";
 import { RopeFigure } from "@/components/harmonics/StringWave";
 
 export const metadata: Metadata = {
@@ -25,6 +26,7 @@ export default function HarmonicSeriesPage() {
           <strong> harmonic series</strong>. Its notes are called harmonics (or overtones), and their mix is a big part of
           why a guitar sounds like a guitar. You can pull each one out on its own and hear it clearly.
         </p>
+        <JumpTo label="Go to the harmonic explorer" />
 
         <h2>Think of a jump rope</h2>
         <p>
@@ -61,9 +63,11 @@ export default function HarmonicSeriesPage() {
         </p>
       </article>
 
-      <Suspense>
-        <HarmonicExplorer />
-      </Suspense>
+      <ToolAnchor label="Harmonic explorer">
+        <Suspense>
+          <HarmonicExplorer />
+        </Suspense>
+      </ToolAnchor>
 
       <article className="about hs-article">
         <h2>Find them yourself, with one string</h2>

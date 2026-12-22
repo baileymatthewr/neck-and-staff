@@ -100,6 +100,7 @@ export const SITE_SECTIONS: SiteSection[] = [
         href: "/history",
         label: "History of the Guitar",
         short: "Les Paul, Leo Fender and the acoustic builders",
+        text: "How Les Paul and Leo Fender built electric guitars at the same time, while luthiers in Spain, Russia, Brazil and the US kept improving the acoustic.",
       },
     ],
   },
@@ -110,4 +111,30 @@ export function isActive(href: string, path: string): boolean {
   const base = href.split("#")[0];
   if (base === "/") return false;
   return path === base || path.startsWith(`${base}/`);
+}
+
+/**
+ * The lessons in reading order, for the Previous / Next links at the foot of each page:
+ * every section except Tools, top to bottom, with sub-pages right after their parent.
+ */
+export function readingOrder(): { href: string; label: string }[] {
+  const out: { href: string; label: string }[] = [];
+  for (const section of SITE_SECTIONS) {
+    if (section.id === "tools") continue;
+    for (const page of section.pages) {
+      out.push({ href: page.href, label: page.label });
+      for (const s of page.sub ?? []) {
+        if (s.href !== page.href) out.push({ href: s.href, label: `${page.label}: ${s.label}` });
+      }
+    }
+  }
+  return out;
+}
+
+/** The pages either side of `pathname` in reading order (null at either end, or off the list). */
+export function neighbours(pathname: string) {
+  const order = readingOrder();
+  const i = order.findIndex((p) => p.href === pathname);
+  if (i < 0) return { prev: null, next: null };
+  return { prev: order[i - 1] ?? null, next: order[i + 1] ?? null };
 }

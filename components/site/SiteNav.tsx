@@ -105,7 +105,7 @@ export default function SiteNav() {
     <header className="site-header" ref={headerRef}>
       <div className="site-header-inner">
         <Link href="/" className="site-brand">
-          Fretboard <span>Tools</span>
+          Neck <span>&amp; Staff</span>
         </Link>
         <button
           type="button"

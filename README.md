@@ -1,6 +1,8 @@
-# Chord Box Maker
+# Neck & Staff
 
-A small Next.js + TypeScript app for building guitar chord diagrams (standard tuning) and exporting them as images.
+Guitar theory, on the neck. A Next.js + TypeScript site with a Chord Box Maker (chord diagrams with their grand-staff notation, exported as images), lessons on triads, Barry Harris's diminished scales, keyboard-style voice leading and Kurt Rosenwinkel's two voices under the melody, and pages on the harmonic series, the physics of the guitar and its history.
+
+## Chord Box Maker
 
 Fixed 3‑fret chord boxes often can't show wide voicings. Here the box always grows to fit the whole shape. The **Smallest box** setting is a minimum, never a crop.
 
@@ -22,7 +24,7 @@ The **Really Knowing the Song** page (`/know-the-song`) is built on Kurt Rosenwi
 
 The **Physics of the Instrument** page (`/physics`) compares six kinds of guitar (classical, American flat-top, archtop, Selmer-Maccaferri, semi-hollow and solid-body) on four things: playing in the upper register, ease of play and adjustment (neck joint, fingerboard radius, string tension, truss rod, floating or adjustable bridges and saddles), whether the top has to vibrate and what that does to the sound, and how loud each is unplugged. It has a short explanation of acoustic vs. magnetic sound, a comparison table, a chart of frets clear of the body, and a section per guitar. The data is in `lib/guitarTypes.ts`.
 
-The **History** page (`/history`) tells how Les Paul (the Log, 1941) and Leo Fender (Esquire/Broadcaster 1950, Telecaster, Stratocaster 1954) each arrived at the solid-body electric guitar, after the Frying Pan and the ES-150, while luthiers kept refining the acoustic guitar: Spain (Ramírez, Santos Hernández, Hauser for Segovia, Fleta), Russia (the seven-string open-G guitar, Sychra, Krasnoshchekov), Brazil (the violão de sete cordas, Dino 7 Cordas, Di Giorgio, Brazilian rosewood) and the US (Martin, Gibson archtops, Manuel Velázquez). A side-by-side timeline and sources are at the end. The home page keeps its short history.
+The **History** page (`/history`) tells how Les Paul (the Log, 1941) and Leo Fender (Esquire/Broadcaster 1950, Telecaster, Stratocaster 1954) each arrived at the solid-body electric guitar, after the Frying Pan and the ES-150, while luthiers kept refining the acoustic guitar: Spain (Ramírez, Santos Hernández, Hauser for Segovia, Fleta), Russia (the seven-string open-G guitar, Sychra, Krasnoshchekov), Brazil (the violão de sete cordas, Dino 7 Cordas, Di Giorgio, Brazilian rosewood) and the US (Martin, Gibson archtops, Manuel Velázquez). A side-by-side timeline and sources are at the end. The home page keeps its short history below the cards, with a link here.
 
 The **Harmonic Series** page (`/harmonic-series`) explains the series with a jump rope: the nut and bridge hold the string still, and a light fingertip at a node is a friend holding the middle, so the string can only swing in whole numbers of loops. Pick a string and a harmonic (1–16) to watch the string swing (drawn to scale, frets where they really fall), see which nodes sound that harmonic and where they land on the neck, see the series on the grand staff with each harmonic's cents against equal temperament, and hear the harmonic next to its fretted note. Below that are steps for finding the harmonics yourself on one string (including the paper-rider experiment), and a short history: Pythagoras and the monochord ratios (and why the blacksmith legend can't be right), then Mersenne, Wallis and Sauveur, who found that one string sounds all those ratios at once. Settings are saved in the address (`string=6&h=5`). The logic is in `lib/harmonics.ts`.
 
@@ -35,7 +37,11 @@ npm run typecheck
 
 ## Using it
 
-The header groups the pages by topic: **Chord Box Maker**, then menus for **Chords & Scales** (Triads & Inversions, Barry Harris Diminished), **Exercises** (Piano for Guitar, Really Knowing the Song) and **Science & History** (the Harmonic Series, Physics of the Instrument, and A History of the Guitar), then **About**. On narrow screens it folds into a single Menu button. The home page lists its cards under the same groups. Both read from `components/site/siteMap.ts`, so a new page only needs adding there.
+The header groups the pages by topic: **Chord Box Maker**, then menus for **Chords & Scales** (Triads & Inversions, Barry Harris Diminished), **Exercises** (Piano for Guitar, Really Knowing the Song) and **Science & History** (the Harmonic Series, Physics of the Instrument, and A History of the Guitar), then **About**. On narrow screens it folds into a single Menu button. The home page opens with what the site is for and two starting points (Make a chord box, Start with triads), then lists its cards under the same groups. Both read from `components/site/siteMap.ts`, so a new page only needs adding there.
+
+Lesson pages follow one pattern: a short opening paragraph, then a shaded **Go to the … ↓** link that jumps straight to the page's tool (`components/site/JumpTo.tsx`: `JumpTo` for the link, `ToolAnchor` around the tool), then the background reading, the tool, and how to practise. Pages that start with their tool (Barry Harris, Piano Exercises) keep a short intro above it instead.
+
+Every page ends with the shared footer (`components/site/SiteFooter.tsx`): **Previous / Next** links through the lessons in reading order (every section but Tools, top to bottom, sub-pages after their parent; `readingOrder()` in `siteMap.ts`), then a small site map. Reordering `SITE_SECTIONS` reorders both.
 
 The Chord Box Maker has three tabs, and they all share the same current chord.
 
@@ -77,7 +83,8 @@ The Chord Box Maker has three tabs, and they all share the same current chord.
 
 ### Everywhere
 - With **Auto** note spelling, notes are spelled from the chord (C minor → E♭, E major → G♯).
-- **Export**: PNG at 1–6× size, SVG, or copy the PNG to the clipboard. Styles include transparent backgrounds.
+- **Export**: PNG at 1–6× size, SVG, or copy the PNG to the clipboard. Styles include transparent backgrounds. The buttons sit right under the image, and the on-screen preview is kept short enough to leave them in view; exports are always full size.
+- The clickable neck shows 12 frets and scrolls for the rest. A shape typed in or loaded from a link scrolls the neck to it.
 - The tab, shape, notes and any custom name are saved in the URL, so you can bookmark them.
 
 ## Layout

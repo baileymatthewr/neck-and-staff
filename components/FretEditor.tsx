@@ -1,5 +1,7 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+
 import { DOUBLE_INLAYS, type Finger, type Fingering, type Fingers, SINGLE_INLAYS, STRING_COUNT, type Tuning, midiAt, pitchClassName } from "@/lib/music";
 import { STANDARD, tuningLetters } from "@/lib/tuning";
 
@@ -42,6 +44,25 @@ export default function FretEditor({
     onFretsChange(next);
   };
 
+  // If the shape sits on frets scrolled out of view (typed in, or loaded from a link),
+  // scroll the neck so the whole shape shows. Clicks on visible frets don't move it.
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const fretted = frets.filter((f): f is number => f !== null && f > 0);
+  const lo = fretted.length ? Math.min(...fretted) : 0;
+  const hi = fretted.length ? Math.max(...fretted) : 0;
+  useEffect(() => {
+    const box = scrollRef.current;
+    if (!box || !hi) return;
+    const row = (f: number) => box.querySelector<HTMLElement>(`[data-fret="${f}"]`);
+    const top = row(lo);
+    const bottom = row(hi);
+    if (!top || !bottom) return;
+    const viewTop = box.scrollTop;
+    const viewBottom = viewTop + box.clientHeight;
+    if (top.offsetTop >= viewTop && bottom.offsetTop + bottom.offsetHeight <= viewBottom) return;
+    box.scrollTop = Math.max(0, top.offsetTop - bottom.offsetHeight);
+  }, [lo, hi]);
+
   const toggleTop = (s: number) => setString(s, frets[s] === 0 ? null : 0);
   const clickFret = (s: number, f: number) => setString(s, frets[s] === f ? 0 : f);
 
@@ -76,10 +97,10 @@ export default function FretEditor({
         })}
       </div>
 
-      <div className="neck-scroll">
+      <div className="neck-scroll" ref={scrollRef}>
       <div className="neck">
         {Array.from({ length: neckLength }, (_, i) => i + 1).map((f) => (
-          <div key={f} className={`editor-row fret-row ${f === 1 ? "first" : ""}`} role="row">
+          <div key={f} data-fret={f} className={`editor-row fret-row ${f === 1 ? "first" : ""}`} role="row">
             <span className="fret-num">{f}</span>
             {DOUBLE_INLAYS.has(f) ? (
               <>

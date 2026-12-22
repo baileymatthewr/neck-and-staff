@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import TriadExplorer from "@/components/triads/TriadExplorer";
+import JumpTo, { ToolAnchor } from "@/components/site/JumpTo";
 
 export const metadata: Metadata = {
   title: "Triads, Inversions and Open Triads",
@@ -24,6 +25,7 @@ export default function TriadsPage() {
           Learn the triads of a key in each inversion, close together and spread apart, and you can find a chord
           anywhere on the neck, and read it from the page the way a pianist or a choir does.
         </p>
+        <JumpTo label="Go to the triad explorer" />
 
         <h2>What a triad is</h2>
         <p>
@@ -78,9 +80,11 @@ export default function TriadsPage() {
         </p>
       </article>
 
-      <Suspense>
-        <TriadExplorer />
-      </Suspense>
+      <ToolAnchor label="Triad explorer">
+        <Suspense>
+          <TriadExplorer />
+        </Suspense>
+      </ToolAnchor>
 
       <article className="about tr-article">
         <h2>How to practise them</h2>

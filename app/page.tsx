@@ -15,19 +15,22 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   }
   return (
     <main className="page home">
-      <section className="home-hero" id="history">
+      <section className="home-hero">
         <h1>
-          Six strings, <span>five centuries</span>
+          Guitar theory, <span>on the neck</span>
         </h1>
-        <p className="home-history">
-          The guitar comes from a long family of plucked string instruments. In fifteenth- and sixteenth-century
-          Spain the vihuela, with its flat back, figure-eight body and paired strings, shared the stage with small
-          early guitars. Through the Baroque era the five-course guitar became a favourite for accompanying song and
-          dance. Around 1800 players settled on six single strings, and in the 1850s the Spanish luthier Antonio de
-          Torres set the larger body and fan bracing of the modern classical guitar. Steel strings, archtops and,
-          from the early 1930s, electric pickups carried the instrument into jazz, blues and rock. The tools here are
-          built around the result: six strings tuned E A D G B E.
+        <p className="home-lead">
+          Make chord diagrams with their notation, and learn how chords, scales and sound work on the guitar: where
+          triads and voicings sit, how to practise them, and why the instrument sounds the way it does.
         </p>
+        <div className="home-start">
+          <Link href="/chord-box" className="home-btn primary">
+            Make a chord box
+          </Link>
+          <Link href="/triads" className="home-btn">
+            Start with triads
+          </Link>
+        </div>
       </section>
 
       {SITE_SECTIONS.map((section) => {
@@ -51,6 +54,24 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           </section>
         );
       })}
+
+      <section className="home-story" id="history" aria-labelledby="home-story-title">
+        <h2 id="home-story-title">
+          Six strings, <span>five centuries</span>
+        </h2>
+        <p className="home-history">
+          The guitar comes from a long family of plucked string instruments. In fifteenth- and sixteenth-century
+          Spain the vihuela, with its flat back, figure-eight body and paired strings, shared the stage with small
+          early guitars. Through the Baroque era the five-course guitar became a favourite for accompanying song and
+          dance. Around 1800 players settled on six single strings, and in the 1850s the Spanish luthier Antonio de
+          Torres set the larger body and fan bracing of the modern classical guitar. Steel strings, archtops and,
+          from the early 1930s, electric pickups carried the instrument into jazz, blues and rock. The tools here are
+          built around the result: six strings tuned E A D G B E.
+        </p>
+        <p className="home-story-more">
+          <Link href="/history">Read the full history →</Link>
+        </p>
+      </section>
 
       <p className="home-about">
         Why standard notation instead of tab? <Link href="/about">Read about the thinking behind this site →</Link>
