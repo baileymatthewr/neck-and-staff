@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JumpTo from "@/components/site/JumpTo";
 import Link from "next/link";
 import { GUITAR_TYPES, type GuitarType } from "@/lib/guitarTypes";
+import { CHART_GRID, CHART_TRACK } from "@/lib/palette";
 
 export const metadata: Metadata = {
   title: "Physics of the Instrument",
@@ -38,7 +39,7 @@ function FretReachChart() {
     <svg viewBox={`0 0 ${width} ${height}`} className="ph-chart" role="img" aria-label="Frets clear of the body for each type of guitar">
       {[5, 7, 12, 15, 19, 24].map((f) => (
         <g key={f}>
-          <line x1={left + f * fretW} y1={8} x2={left + f * fretW} y2={height - 24} stroke="#d8d1c3" strokeDasharray="2 3" />
+          <line x1={left + f * fretW} y1={8} x2={left + f * fretW} y2={height - 24} stroke={CHART_GRID} strokeDasharray="2 3" />
           <text x={left + f * fretW} y={height - 8} textAnchor="middle" className="ph-axis">
             {f}
           </text>
@@ -51,7 +52,7 @@ function FretReachChart() {
             <text x={left - 10} y={y + 14} textAnchor="end" className="ph-label">
               {g.name}
             </text>
-            <rect x={left} y={y + 3} width={g.totalFrets * fretW} height={16} rx={3} fill="#ece5d6" />
+            <rect x={left} y={y + 3} width={g.totalFrets * fretW} height={16} rx={3} fill={CHART_TRACK} />
             <rect x={left} y={y + 3} width={g.fretsClear * fretW} height={16} rx={3} fill="var(--accent)" />
             <text x={left + g.fretsClear * fretW - 6} y={y + 15} textAnchor="end" className="ph-bar-text">
               {g.fretsClear}
@@ -153,7 +154,7 @@ export default function PhysicsPage() {
           <FretReachChart />
         </div>
         <p className="ph-note">
-          Orange: frets you can reach before the body gets in the way. Pale: the rest of the fingerboard. A cutaway
+          Copper: frets you can reach before the body gets in the way. Pale: the rest of the fingerboard. A cutaway
           opens up some of the pale part. The Selmer shown is the 14-fret oval-hole model; the earlier D-hole joins at
           the 12th.
         </p>

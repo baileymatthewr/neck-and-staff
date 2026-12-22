@@ -17,6 +17,7 @@ import {
 import { chordToPitches, parseChordName } from "@/lib/chordName";
 import { chordVoicings, exactVoicings, guitarRange, inGuitarRange, parseNotes, sortNotes } from "@/lib/notation";
 import { midiToNote } from "@/lib/tuning";
+import { ACCENT } from "@/lib/palette";
 
 const ACCIDENTALS: { value: Accidental; label: string; title: string; key: string }[] = [
   { value: "b", label: "♭", title: "Flat", key: "b" },
@@ -170,7 +171,7 @@ export default function NotationView({ store }: { store: ChordStore }) {
           notes={notes}
           accidental={store.accidental}
           tuning={tuning}
-          colors={{ ink: "#1a1a1a", background: "#ffffff", root: "#c2410c" }}
+          colors={{ ink: "#1a1a1a", background: "#ffffff", root: ACCENT }}
           onToggleStep={toggleStep}
           onCycleStep={cycleStep}
         />

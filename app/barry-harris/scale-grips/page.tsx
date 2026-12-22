@@ -19,7 +19,7 @@ export default function ScaleGripsPage() {
         </p>
         <p>
           Pick a key and a string set to see every grip of the scale up the neck. Home-chord grips are dark and
-          diminished grips are orange. Click any grip to see it with its notation and its diminished family.
+          diminished grips are copper. Click any grip to see it with its notation and its diminished family.
         </p>
       </section>
       <Suspense>

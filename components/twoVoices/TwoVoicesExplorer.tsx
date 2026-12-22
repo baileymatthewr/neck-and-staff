@@ -9,9 +9,10 @@ import { type LeadSheetEvent, type StaffNote, renderLeadSheetSvg } from "@/lib/s
 import { DEMOS, DEMO_LEAD_SHEET, PAIRS, type VoicedEvent, pairById, parseLeadSheet, voiceLeadSheet } from "@/lib/twoVoices";
 import GripCard, { display } from "@/components/barry/GripCard";
 import { useUrlState } from "@/components/barry/useUrlState";
+import { ACCENT } from "@/lib/palette";
 
 const INK = "#1a1a1a";
-const VOICE = "#c2410c";
+const VOICE = ACCENT;
 const STORE_KEY = "fretboard-tools:lead-sheet";
 /** Most melody notes on one line of staff before starting a new line (at a barline). */
 const PER_LINE = 9;
@@ -120,7 +121,7 @@ export default function TwoVoicesExplorer() {
             </div>
           </div>
           <p className="tr-muted">
-            Melody in black, the {pair.label.toLowerCase()} in orange. Under each note: the melody note, what it is to the
+            Melody in black, the {pair.label.toLowerCase()} in copper. Under each note: the melody note, what it is to the
             chord, and the two voices.
           </p>
         </div>

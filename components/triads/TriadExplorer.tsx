@@ -21,6 +21,7 @@ import {
 } from "@/lib/triads";
 import GripCard, { display } from "@/components/barry/GripCard";
 import { useUrlState } from "@/components/barry/useUrlState";
+import { ACCENT } from "@/lib/palette";
 
 const MODES = Object.keys(MODE_LABELS) as Mode[];
 const DEFAULT_SET: Record<Spacing, string> = { close: "432", open: "643" };
@@ -78,7 +79,7 @@ export default function TriadExplorer() {
       prev = li;
       return scaleStaffNote(d.name, octave);
     });
-    return renderSequenceSvg(notes, () => "#1a1a1a", { ink: "#1a1a1a", background: "#ffffff", root: "#c2410c" }, 1).svg;
+    return renderSequenceSvg(notes, () => "#1a1a1a", { ink: "#1a1a1a", background: "#ffffff", root: ACCENT }, 1).svg;
   }, [scale, key]);
 
   const card = (g: TriadGrip, name: string, sub: string) => (

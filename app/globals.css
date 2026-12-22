@@ -1,12 +1,17 @@
 :root {
-  --bg: #f4f1ea;
-  --panel: #fffdf8;
-  --ink: #1d1b18;
-  --muted: #6f695f;
-  --line: #ddd6c8;
-  --accent: #c2410c;
-  --accent-soft: #fbe6da;
-  --wood: #efe6d4;
+  /* Brown and grey: neutral grey page, espresso ink, copper-brown accent,
+     walnut header with a sand mark. Text pairs are all 4.5:1 or better. */
+  --bg: #f8f7f5;
+  --panel: #ffffff;
+  --ink: #26221f;
+  --muted: #6b6560;
+  --line: #e4e0db;
+  --accent: #a0552a;
+  --accent-soft: #f9f1eb;
+  --hover: #f0eeeb;
+  --wood: #efe9e0;
+  --header: #3b302a;
+  --mark: #d9b48a;
   --radius: 10px;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
@@ -193,7 +198,7 @@ button {
   padding: 8px 12px;
 }
 button:hover {
-  border-color: #bdb4a3;
+  border-color: #c3bdb6;
 }
 button.primary {
   background: var(--ink);
@@ -275,7 +280,7 @@ button.link {
   height: 28px;
   font-size: 15px;
   padding: 0;
-  color: #b7ae9c;
+  color: #b8b1aa;
 }
 .marker.is-muted {
   color: var(--ink);
@@ -321,7 +326,7 @@ button.link {
   height: 8px;
   margin: -4px 0 0 -4px;
   border-radius: 50%;
-  background: #cdbfa5;
+  background: #c4b8a8;
   pointer-events: none;
 }
 .cell {
@@ -329,7 +334,7 @@ button.link {
   height: var(--cell-h);
   border: 0;
   border-radius: 0;
-  border-bottom: 2px solid #b9ad97;
+  border-bottom: 2px solid #b3a796;
   background: transparent;
   padding: 0;
 }
@@ -342,7 +347,7 @@ button.link {
   bottom: -2px;
   width: 1.5px;
   margin-left: -0.75px;
-  background: #6b6458;
+  background: #5a524b;
 }
 .cell-dot {
   position: absolute;
@@ -422,7 +427,7 @@ button.link {
   font-size: 13px;
   padding: 7px 10px;
   border-radius: 7px;
-  background: #f1efe9;
+  background: #f4f2f0;
   color: var(--muted);
 }
 .warnings li.warn {
@@ -438,7 +443,7 @@ button.link {
   min-height: 220px;
   padding: 18px;
   border-radius: 8px;
-  background: #f7f5f0;
+  background: #f9f8f7;
   border: 1px dashed var(--line);
 }
 .stage.checker {
@@ -633,7 +638,7 @@ button.link {
   letter-spacing: -0.01em;
 }
 .chip.static {
-  background: #f6f3ec;
+  background: #f8f7f5;
   cursor: default;
 }
 .section-title {
@@ -650,7 +655,7 @@ button.link {
   padding: 0 6px;
   margin-left: 4px;
   border-radius: 999px;
-  background: #efebe2;
+  background: #e9e6e2;
   text-align: center;
   font-size: 11.5px;
 }
@@ -773,8 +778,8 @@ button.link {
 
 /* ---------- Site header ---------- */
 .site-header {
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  background: var(--header);
+  border-bottom: 3px solid var(--accent);
 }
 .site-header-inner {
   max-width: 1280px;
@@ -790,11 +795,11 @@ button.link {
   font-weight: 750;
   font-size: 18px;
   letter-spacing: -0.01em;
-  color: var(--ink);
+  color: #fff;
   text-decoration: none;
 }
 .site-brand span {
-  color: var(--accent);
+  color: var(--mark);
 }
 .site-header {
   position: relative;
@@ -808,7 +813,7 @@ button.link {
 }
 .site-link,
 .site-menu-button {
-  color: var(--muted);
+  color: #e8e2dc;
   text-decoration: none;
   font: inherit;
   font-weight: 600;
@@ -826,13 +831,14 @@ button.link {
 .site-link:hover,
 .site-menu-button:hover,
 .site-menu.open .site-menu-button {
-  color: var(--ink);
-  background: #f1ede4;
+  color: #fff;
+  background: rgb(255 255 255 / 0.1);
 }
 .site-link.active,
 .site-menu-button.active {
-  color: var(--ink);
-  background: var(--accent-soft);
+  color: #fff;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 -2px 0 var(--mark);
 }
 .site-caret {
   width: 10px;
@@ -874,7 +880,7 @@ button.link {
   text-decoration: none;
 }
 .site-menu-item:hover {
-  background: #f1ede4;
+  background: var(--hover);
 }
 .site-menu-item.active {
   background: var(--accent-soft);
@@ -902,7 +908,7 @@ button.link {
 }
 .site-menu-sub a:hover {
   color: var(--ink);
-  background: #f1ede4;
+  background: var(--hover);
 }
 .site-menu-sub a.active {
   color: var(--ink);
@@ -1321,7 +1327,7 @@ button.link {
   height: 20px;
   margin-right: 4px;
   border-radius: 50%;
-  background: #ece6da;
+  background: #eeebe8;
   font-size: 11.5px;
 }
 .bh-tabs a.active .bh-step {
@@ -1673,7 +1679,7 @@ button.link {
   cursor: pointer;
 }
 .hs-table tbody tr:hover {
-  background: #faf6ee;
+  background: #fbfaf9;
 }
 .hs-table tbody tr.on {
   background: var(--accent-soft);

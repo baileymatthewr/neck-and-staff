@@ -13,9 +13,9 @@ import {
   nodes,
 } from "@/lib/harmonics";
 import StringWave from "./StringWave";
+import { ACCENT } from "@/lib/palette";
 
 const INK = "#1a1a1a";
-const ACCENT = "#c2410c";
 const HARMONICS = Array.from({ length: MAX_HARMONIC }, (_, i) => i + 1);
 
 /** A short plucked-sounding sine tone. */

@@ -8,9 +8,10 @@ import { renderNeckMap } from "@/lib/neckMap";
 import KeyScalePicker, { validKeyScale } from "./KeyScalePicker";
 import { display } from "./GripCard";
 import { useUrlState } from "./useUrlState";
+import { ACCENT } from "@/lib/palette";
 
 const INK = "#1a1a1a";
-const DIM = "#c2410c";
+const DIM = ACCENT;
 
 /** The scale by itself: its notes, written on the staff, and mapped over the whole neck. */
 export default function ScaleView() {
@@ -52,7 +53,7 @@ export default function ScaleView() {
         </div>
         <p className="hint">
           The dark notes are the home chord, <strong>{display(homeName)}</strong> ({notes.filter((n) => n.home).map((n) => display(n.name)).join(" ")}).
-          The orange notes are the diminished chord, <strong className="bh-dim-text">{display(dimName)}</strong> (
+          The copper notes are the diminished chord, <strong className="bh-dim-text">{display(dimName)}</strong> (
           {notes.filter((n) => !n.home).map((n) => display(n.name)).join(" ")}), which sits between them.
         </p>
         <div className="bh-figure" dangerouslySetInnerHTML={{ __html: staff.svg.replace(/ width="[^"]+" height="[^"]+"/, ' width="100%"') }} style={{ maxWidth: staff.width * 2 }} />

@@ -49,7 +49,7 @@ export default function InvertedExplorer() {
         <p className="hint">
           Each step the <strong>top note moves up</strong> one scale note and the <strong>bass moves down</strong> one; the
           two inner notes each move one scale note to complete the next chord. Home chords (dark) and{" "}
-          <span className="bh-dim-text">diminished chords</span> (orange) alternate as the grip opens out, until it can no
+          <span className="bh-dim-text">diminished chords</span> (copper) alternate as the grip opens out, until it can no
           longer be played. When the top and bass reach the same note an octave or more apart, it is doubled, so that
           chord has three different notes. Click a grip to open it in the Chord Box Maker.
         </p>

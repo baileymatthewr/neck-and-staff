@@ -1,5 +1,6 @@
 import { DOUBLE_INLAYS, SINGLE_INLAYS } from "@/lib/music";
 import { NECK_FRETS, fractionAtFret, nodes } from "@/lib/harmonics";
+import { NECK, NECK_BODY, FRET_LINE } from "@/lib/palette";
 
 const W = 820;
 const NUT_X = 54;
@@ -41,8 +42,8 @@ export default function StringWave({ n, swing, onPickNode }: { n: number; swing:
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="hs-wave" role="img" aria-label={`A string vibrating in ${n} loop${n > 1 ? "s" : ""}, with ${n - 1} still point${n === 2 ? "" : "s"} between the nut and the bridge`}>
       {/* Neck and body */}
-      <rect x={NUT_X} y={NECK_TOP} width={neckEnd - NUT_X} height={NECK_BOTTOM - NECK_TOP} fill="#f3ede2" />
-      <rect x={neckEnd} y={NECK_TOP} width={BRIDGE_X - neckEnd} height={NECK_BOTTOM - NECK_TOP} fill="#ebe3d3" />
+      <rect x={NUT_X} y={NECK_TOP} width={neckEnd - NUT_X} height={NECK_BOTTOM - NECK_TOP} fill={NECK} />
+      <rect x={neckEnd} y={NECK_TOP} width={BRIDGE_X - neckEnd} height={NECK_BOTTOM - NECK_TOP} fill={NECK_BODY} />
       <text x={r2((neckEnd + BRIDGE_X) / 2)} y={NECK_BOTTOM - 6} textAnchor="middle" className="hs-small hs-dim">
         over the body
       </text>
@@ -52,7 +53,7 @@ export default function StringWave({ n, swing, onPickNode }: { n: number; swing:
         return ys.map((y) => <circle key={`${f}-${y}`} cx={mid} cy={y} r={3} fill="#1a1a1a" fillOpacity={0.14} />);
       })}
       {fretXs.map((x, i) => (
-        <line key={i} x1={x} y1={NECK_TOP} x2={x} y2={NECK_BOTTOM} stroke="#b9ae9a" strokeWidth={1.2} />
+        <line key={i} x1={x} y1={NECK_TOP} x2={x} y2={NECK_BOTTOM} stroke={FRET_LINE} strokeWidth={1.2} />
       ))}
       {[3, 5, 7, 9, 12, 15, 17, 19, 21, 24].map((f) => (
         <text key={f} x={midFret(f)} y={NECK_BOTTOM + 14} textAnchor="middle" className="hs-small hs-dim">

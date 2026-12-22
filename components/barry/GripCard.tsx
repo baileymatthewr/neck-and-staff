@@ -3,9 +3,10 @@
 import { type Fingering, formatFingering, planFingering } from "@/lib/music";
 import { DEFAULT_OPTIONS, type DiagramOptions, renderChordSvg } from "@/lib/diagram";
 import { renderLayout } from "@/lib/compose";
+import { ACCENT } from "@/lib/palette";
 
 /** Shared by the Barry Harris pages: one grip as a small chord box (optionally with its notation). */
-export const DIM_COLORS = { ...DEFAULT_OPTIONS.colors, dot: "#c2410c", dotText: "#ffffff" };
+export const DIM_COLORS = { ...DEFAULT_OPTIONS.colors, dot: ACCENT, dotText: "#ffffff" };
 
 export function display(name: string): string {
   return name
