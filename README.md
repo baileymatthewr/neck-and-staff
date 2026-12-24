@@ -10,7 +10,7 @@ Fixed 3‑fret chord boxes often can't show wide voicings. Here the box always g
 
 The site has three sections: `/` (home, with a short history of the guitar), `/chord-box` (the Chord Box Maker) and `/barry-harris` (Barry Harris diminished scales). The Barry Harris section has three pages, linked by a sub-menu that carries the key and scale across:
 
-1. `/barry-harris`: **the scale** by itself, its eight notes written on the grand staff and mapped over the whole neck to the 15th fret. Home-chord notes are dark, diminished notes copper.
+1. `/barry-harris`: **the scale** by itself, its eight notes written on the grand staff and mapped over the whole neck to the 15th fret. Home-chord notes are dark, diminished notes copper. Below it, **where the scales come from** tells Harris's creation story: chromatic scale, two whole-tone scales, three diminished chords, then the four scales (`components/barry/OriginStory.tsx`, with its note sets in `lib/harrisOrigins.ts`).
 2. `/barry-harris/scale-grips`: **scale grips**, each scale note harmonised as a drop-2 or drop-3 grip up the neck, with the diminished chord's dominant 7th and minor 6th family.
 3. `/barry-harris/inverted-grips`: **inverted grips**, contrary motion. Start from the home chord in close position (any of its four bass notes), then each step moves the top note up one scale note and the bass down one, so the grips widen while the chords alternate. The run stops when the spread can't be played. The Barry Harris pages use standard tuning.
 

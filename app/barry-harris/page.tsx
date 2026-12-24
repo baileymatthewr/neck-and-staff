@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import OriginStory from "@/components/barry/OriginStory";
 import ScaleView from "@/components/barry/ScaleView";
+import JumpTo from "@/components/site/JumpTo";
 
 export const metadata: Metadata = {
   title: "Barry Harris Diminished",
@@ -22,10 +24,12 @@ export default function BarryHarrisPage() {
           A B: C6 (C E G A) with D°7 (D F A♭ B) slotted between its notes. Start with the scale itself below, then
           harmonise it in <strong>Scale grips</strong> and spread it out in <strong>Inverted grips</strong>.
         </p>
+        <JumpTo label="Where the scales come from" target="origins" note="Harris’s creation story, below the scale." />
       </section>
       <Suspense>
         <ScaleView />
       </Suspense>
+      <OriginStory />
     </>
   );
 }

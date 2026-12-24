@@ -1381,6 +1381,52 @@ button.link {
   margin-top: 12px;
 }
 
+.bh-origins {
+  margin-top: 36px;
+}
+.bh-family {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  margin: 16px 0 18px;
+  padding: 0;
+  list-style: none;
+}
+.bh-family h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+.bh-family h4 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+.bh-family p {
+  max-width: 700px;
+  margin: 0 0 12px;
+  line-height: 1.6;
+}
+.bh-family-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 36px;
+}
+.bh-origin-wrap {
+  overflow-x: auto;
+}
+.bh-origin-table {
+  min-width: 720px;
+}
+.hi-timeline.bh-origin-table td {
+  width: auto;
+}
+.hi-timeline.bh-origin-table thead th:nth-child(2) {
+  color: var(--muted);
+}
+.bh-origin-table a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
 /* ---------- Piano exercises ---------- */
 .pe-back {
   margin: -6px 0 10px;
