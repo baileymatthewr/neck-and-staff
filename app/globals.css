@@ -1527,6 +1527,35 @@ button.link {
   margin: 12px 0 0;
 }
 
+/* ---------- Upper structures ---------- */
+/* Chord names keep their case: C♯m is not C♯M. */
+.us .section-title {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 15px;
+}
+.us .pe-row + .bh-neck {
+  margin-top: 16px;
+}
+.us-compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+.us-compare > p {
+  flex: 1 1 300px;
+  margin: 0;
+  line-height: 1.6;
+}
+.us-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+
 /* ---------- About ---------- */
 .about {
   max-width: 700px;

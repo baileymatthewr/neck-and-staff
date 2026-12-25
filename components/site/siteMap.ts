@@ -83,6 +83,12 @@ export const SITE_SECTIONS: SiteSection[] = [
         short: "Kurt Rosenwinkel's two voices under the melody",
         text: "Play a standard's melody with the same two chord tones under it all the way through, the way Kurt Rosenwinkel suggests, and find the rootless voicings that leave the bassist free.",
       },
+      {
+        href: "/upper-structures",
+        label: "Upper Structures",
+        short: "Triads over a shell grip, and as slash chords",
+        text: "Keep a chord's 3rd and 7th, put a plain triad on top, and hear 9ths, 13ths and altered notes appear. Then play the same triads as slash chords.",
+      },
     ],
   },
   {
