@@ -73,9 +73,13 @@ export const SITE_SECTIONS: SiteSection[] = [
       {
         href: "/piano-exercises",
         label: "Piano Exercises for Guitar",
-        short: "Keyboard voice leading on the fretboard",
-        text: "Keyboard voice-leading exercises on the fretboard, starting with I–IV–V as tight triads that barely move.",
-        sub: [{ href: "/piano-exercises/one-four-five", label: "I – IV – V on strings 4-3-2" }],
+        short: "Lines, 3rds to 10ths, and voice leading",
+        text: "Keyboard exercises on the fretboard, easiest first: single-note lines, then 3rds through 10ths, then I–IV–V as tight triads that barely move.",
+        sub: [
+          { href: "/piano-exercises/single-notes", label: "Single-note lines" },
+          { href: "/piano-exercises/intervals", label: "3rds to 10ths" },
+          { href: "/piano-exercises/one-four-five", label: "I – IV – V on strings 4-3-2" },
+        ],
       },
       {
         href: "/know-the-song",
