@@ -21,8 +21,9 @@ export default function BarryHarrisPage() {
         </p>
         <p>
           Put their eight notes in order and you get his <em>sixth-diminished</em> scale. In C that is C D E F G A♭
-          A B: C6 (C E G A) with D°7 (D F A♭ B) slotted between its notes. Start with the scale itself below, then
-          harmonise it in <strong>Scale grips</strong> and spread it out in <strong>Inverted grips</strong>.
+          A B: C6 (C E G A) with D°7 (D F A♭ B) slotted between its notes. Get to know the scale below, then
+          play it in <strong>Single notes and 3rds</strong>. After that, harmonise it in <strong>Scale grips</strong>,
+          spread it out in <strong>Inverted grips</strong>, and borrow from its <strong>Brothers and sisters</strong>.
         </p>
         <JumpTo label="Where the scales come from" target="origins" note="Harris’s creation story, below the scale." />
       </section>

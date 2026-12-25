@@ -5,8 +5,10 @@ import { usePathname, useSearchParams } from "next/navigation";
 
 const PAGES = [
   { href: "/barry-harris", label: "The scale" },
+  { href: "/barry-harris/single-notes-and-3rds", label: "Single notes and 3rds" },
   { href: "/barry-harris/scale-grips", label: "Scale grips" },
   { href: "/barry-harris/inverted-grips", label: "Inverted grips" },
+  { href: "/barry-harris/brothers-and-sisters", label: "Brothers and sisters" },
 ];
 
 /** Sub-menu for the Barry Harris pages; carries the chosen key and scale across. */

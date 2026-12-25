@@ -7,12 +7,13 @@ import { ACCENT, INK } from "@/lib/palette";
 import { renderSequenceSvg } from "@/lib/staff";
 import { display } from "@/components/barry/GripCard";
 
-const PER_LINE = 16;
 const FAINT = { fill: "#e4dfd9", text: "#6b6560" };
 
-/** A line of single notes on the staff, a new system every 16 notes. Tonics are copper. */
-export function LineStaff({ notes }: { notes: LineNote[] }) {
-  const rows = Array.from({ length: Math.ceil(notes.length / PER_LINE) }, (_, i) => notes.slice(i * PER_LINE, (i + 1) * PER_LINE));
+const isTonic = (nt: LineNote) => nt.step % 7 === 0;
+
+/** A line of single notes on the staff, a new system every 16 notes. Tonics are copper unless `copper` says otherwise. */
+export function LineStaff({ notes, copper = isTonic, perLine = 16 }: { notes: LineNote[]; copper?: (nt: LineNote) => boolean; perLine?: number }) {
+  const rows = Array.from({ length: Math.ceil(notes.length / perLine) }, (_, i) => notes.slice(i * perLine, (i + 1) * perLine));
   // Don't leave the last note alone on a line of its own.
   if (rows.length > 1 && rows[rows.length - 1].length === 1) rows[rows.length - 2].push(...rows.pop()!);
   return (
@@ -20,7 +21,7 @@ export function LineStaff({ notes }: { notes: LineNote[] }) {
       {rows.map((row, i) => {
         const { svg } = renderSequenceSvg(
           row.map(toStaff),
-          (k) => (row[k].step % 7 === 0 ? ACCENT : INK),
+          (k) => (copper(row[k]) ? ACCENT : INK),
           { ink: INK, background: "#ffffff", root: ACCENT },
           1.5,
         );
@@ -31,7 +32,21 @@ export function LineStaff({ notes }: { notes: LineNote[] }) {
 }
 
 /** The position on the neck: notes the exercise uses are solid, the rest of the scale is pale. */
-export function PositionNeck({ scale, used, from, to, fingers }: { scale: LineNote[]; used: LineNote[]; from: number; to: number; fingers: boolean }) {
+export function PositionNeck({
+  scale,
+  used,
+  from,
+  to,
+  fingers,
+  copper = isTonic,
+}: {
+  scale: LineNote[];
+  used: LineNote[];
+  from: number;
+  to: number;
+  fingers: boolean;
+  copper?: (nt: LineNote) => boolean;
+}) {
   const box = useRef<HTMLDivElement>(null);
   // On a narrow screen the neck scrolls sideways; bring the hand's position into view.
   useEffect(() => {
@@ -47,7 +62,7 @@ export function PositionNeck({ scale, used, from, to, fingers }: { scale: LineNo
       if (!nt) return null;
       const label = fingers ? String(nt.finger) : display(nt.name);
       if (!used.includes(nt)) return { label, ...FAINT };
-      return { label, fill: nt.step % 7 === 0 ? ACCENT : INK, text: "#ffffff" };
+      return { label, fill: copper(nt) ? ACCENT : INK, text: "#ffffff" };
     },
   });
   return <div ref={box} className="bh-neck" dangerouslySetInnerHTML={{ __html: svg.replace(/ width="[^"]+" height="[^"]+"/, ' width="100%"') }} />;

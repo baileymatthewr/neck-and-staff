@@ -66,6 +66,10 @@ export default function ScaleView() {
       </section>
 
       <section className="bh-next" aria-label="Next">
+        <Link href={`/barry-harris/single-notes-and-3rds${q}`} className="module-card">
+          <h2>Single notes and 3rds →</h2>
+          <p>Start here. Play the scale up and down in one position, then in 3rds, before you add any chords.</p>
+        </Link>
         <Link href={`/barry-harris/scale-grips${q}`} className="module-card">
           <h2>Scale grips →</h2>
           <p>Harmonise each note of the scale: the home chord and the diminished chord alternate as you climb the neck.</p>
@@ -73,6 +77,10 @@ export default function ScaleView() {
         <Link href={`/barry-harris/inverted-grips${q}`} className="module-card">
           <h2>Inverted grips →</h2>
           <p>Contrary motion: the top note climbs and the bass falls, one scale note at a time, so the grips spread wider.</p>
+        </Link>
+        <Link href={`/barry-harris/brothers-and-sisters${q}`} className="module-card">
+          <h2>Brothers and sisters →</h2>
+          <p>Four dominant chords share one diminished chord. Borrow one in place of another, or borrow a single note.</p>
         </Link>
       </section>
     </div>

@@ -36,6 +36,7 @@ export default function GripCard({
   withStaff,
   selected,
   onClick,
+  accentPc = null,
 }: {
   frets: Fingering;
   name: string;
@@ -45,11 +46,15 @@ export default function GripCard({
   withStaff: boolean;
   selected?: boolean;
   onClick?: () => void;
+  /** Pitch class to pick out in copper, e.g. a borrowed note. */
+  accentPc?: number | null;
 }) {
-  const opts = diagramOpts(frets, "", pcNames, dim);
+  const base = diagramOpts(frets, "", pcNames, dim);
+  const mark = { root: accentPc, highlightRoot: accentPc !== null };
+  const opts = { ...base, ...mark, colors: { ...base.colors, root: ACCENT } };
   const fingers = planFingering(frets).fingers;
   const svg = withStaff
-    ? renderLayout("stacked", frets, fingers, opts, { preferFlats: false, root: null, highlightRoot: false, colors: opts.colors, pcNames }, 1).svg
+    ? renderLayout("stacked", frets, fingers, opts, { preferFlats: false, ...mark, colors: opts.colors, pcNames }, 1).svg
     : renderChordSvg(frets, fingers, opts, 1).svg;
   const body = (
     <>

@@ -8,11 +8,15 @@ Fixed 3‑fret chord boxes often can't show wide voicings. Here the box always g
 
 ## Run it
 
-The site has three sections: `/` (home, with a short history of the guitar), `/chord-box` (the Chord Box Maker) and `/barry-harris` (Barry Harris diminished scales). The Barry Harris section has three pages, linked by a sub-menu that carries the key and scale across:
+The site has three sections: `/` (home, with a short history of the guitar), `/chord-box` (the Chord Box Maker) and `/barry-harris` (Barry Harris diminished scales). The Barry Harris section has five pages, linked by a sub-menu that carries the key and scale across:
 
 1. `/barry-harris`: **the scale** by itself, its eight notes written on the grand staff and mapped over the whole neck to the 15th fret. Home-chord notes are dark, diminished notes copper. Below it, **where the scales come from** tells Harris's creation story: chromatic scale, two whole-tone scales, three diminished chords, then the four scales (`components/barry/OriginStory.tsx`, with its note sets in `lib/harrisOrigins.ts`).
-2. `/barry-harris/scale-grips`: **scale grips**, each scale note harmonised as a drop-2 or drop-3 grip up the neck, with the diminished chord's dominant 7th and minor 6th family.
-3. `/barry-harris/inverted-grips`: **inverted grips**, contrary motion. Start from the home chord in close position (any of its four bass notes), then each step moves the top note up one scale note and the bass down one, so the grips widen while the chords alternate. The run stops when the spread can't be played. The Barry Harris pages use standard tuning.
+2. `/barry-harris/single-notes-and-3rds`: **single notes and 3rds**, the scale up and down in one hand position over one or two octaves, then in 3rds, one note at a time and both together up two strings. A 3rd here skips one scale note, so both notes belong to the same chord. It shares its staff, neck map and toggles with the piano exercises (`components/piano/LineView.tsx`).
+3. `/barry-harris/scale-grips`: **scale grips**, each scale note harmonised as a drop-2 or drop-3 grip up the neck, with the diminished chord's dominant 7th and minor 6th family.
+4. `/barry-harris/inverted-grips`: **inverted grips**, contrary motion. Start from the home chord in close position (any of its four bass notes), then each step moves the top note up one scale note and the bass down one, so the grips widen while the chords alternate. The run stops when the spread can't be played.
+5. `/barry-harris/brothers-and-sisters`: **brothers and sisters**, the four dominant 7ths that come from one diminished chord, each shown one fret away from it and moving to the home chord. Then borrowing: swapping one note of the home chord for its neighbour in the diminished chord.
+
+The Barry Harris pages use standard tuning.
 
 `/about` explains why the site uses standard sheet music (the grand staff at concert pitch) rather than tablature.
 
@@ -99,6 +103,8 @@ The Chord Box Maker has three tabs, and they all share the same current chord.
 | `lib/diagram.ts` | Pure function that turns a shape into an SVG string, used by both the preview and the downloads |
 | `lib/staff.ts` | Grand-staff renderer (clefs, ledger lines, accidentals drawn as SVG paths, so no music font is needed) |
 | `lib/barryHarris.ts` | Barry Harris scales, harmonised grips, the diminished family and contrary motion |
+| `lib/harrisLines.ts` | The Barry Harris scales as single notes and 3rds |
+| `lib/harrisFamily.ts` | Brothers and sisters: related dominants, and borrowed notes |
 | `lib/upperStructures.ts` | Upper-structure triads over shell grips, slash-chord grips, and a slash-chord ii–V–I |
 | `lib/caged.ts` | CAGED shapes: positions up the neck, pivot notes, and 4ths within four frets |
 | `lib/pianoLines.ts` | Piano exercises: single-note patterns in one position, and intervals from 3rds to 10ths |
