@@ -1490,6 +1490,43 @@ button.link {
   font-weight: 650;
 }
 
+/* ---------- CAGED ---------- */
+.cg {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: 26px;
+}
+.cg-step {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 12px;
+}
+.cg-step p {
+  flex: 1 1 320px;
+  margin: 0;
+  line-height: 1.5;
+}
+.cg-step button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.cg-pivot {
+  font-size: 12px;
+  text-align: center;
+  color: var(--muted);
+}
+.cg-pivot strong {
+  display: block;
+  color: var(--accent);
+}
+.cg .bh-neck svg {
+  min-width: 780px;
+}
+.cg-foot {
+  margin: 12px 0 0;
+}
+
 /* ---------- About ---------- */
 .about {
   max-width: 700px;

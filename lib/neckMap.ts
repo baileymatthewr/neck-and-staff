@@ -13,7 +13,11 @@ export interface NeckMark {
 
 export interface NeckMapOptions {
   /** Mark for each pitch class (0–11), or null to leave it unmarked. */
-  marks: (NeckMark | null)[];
+  marks?: (NeckMark | null)[];
+  /** Mark for one place on the neck, instead of `marks` (string 0 = low E). */
+  markAt?: (string: number, fret: number) => NeckMark | null;
+  /** Shade the frets a hand covers in one position. */
+  shade?: { from: number; to: number; fill: string };
   maxFret?: number;
   tuning?: Tuning;
   ink?: string;
@@ -50,6 +54,12 @@ export function renderNeckMap(opts: NeckMapOptions, scale = 1): { svg: string; w
   const parts: string[] = [];
   if (opts.background) parts.push(`<rect width="${width}" height="${height}" fill="${opts.background}"/>`);
 
+  if (opts.shade) {
+    const x0 = Math.max(NUT_X, NUT_X + (opts.shade.from - 1) * FRET_W);
+    const x1 = NUT_X + Math.min(opts.shade.to, maxFret) * FRET_W;
+    parts.push(`<rect x="${x0}" y="${TOP - 13}" width="${x1 - x0}" height="${bottom - TOP + 26}" rx="6" fill="${opts.shade.fill}"/>`);
+  }
+
   // Inlays between the strings, under everything else.
   for (let f = 1; f <= maxFret; f++) {
     const x = xOfFret(f);
@@ -78,7 +88,7 @@ export function renderNeckMap(opts: NeckMapOptions, scale = 1): { svg: string; w
   // Marked notes, open strings included (left of the nut).
   for (let s = 0; s < STRING_COUNT; s++) {
     for (let f = 0; f <= maxFret; f++) {
-      const mark = opts.marks[(tuning[s] + f) % 12];
+      const mark = opts.markAt ? opts.markAt(s, f) : opts.marks?.[(tuning[s] + f) % 12];
       if (!mark) continue;
       const x = xOfFret(f);
       const y = yOf(s);

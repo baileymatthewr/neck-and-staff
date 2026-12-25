@@ -47,6 +47,12 @@ export const SITE_SECTIONS: SiteSection[] = [
         text: "The seven triads of any major or minor key, in root position and both inversions, as close and open triads.",
       },
       {
+        href: "/caged",
+        label: "The CAGED System",
+        short: "Five shapes, the pivots between them, and 4ths",
+        text: "Play one chord in five places by pivoting from the C shape to A, G, E and D, then go up in 4ths without leaving four frets.",
+      },
+      {
         href: "/barry-harris",
         label: "Barry Harris Diminished",
         short: "Sixth- and seventh-diminished scales as grips",

@@ -37,7 +37,9 @@ npm run typecheck
 
 ## Using it
 
-The header groups the pages by topic: **Chord Box Maker**, then menus for **Chords & Scales** (Triads & Inversions, Barry Harris Diminished), **Exercises** (Piano for Guitar, Really Knowing the Song) and **Science & History** (the Harmonic Series, Physics of the Instrument, and A History of the Guitar), then **About**. On narrow screens it folds into a single Menu button. The home page opens with what the site is for and two starting points (Make a chord box, Start with triads), then lists its cards under the same groups. Both read from `components/site/siteMap.ts`, so a new page only needs adding there.
+`/caged` covers the CAGED system: one major chord in its five shapes up the neck, with the shared root to pivot on between each pair, then chords up in 4ths from the chosen position without leaving four frets (`lib/caged.ts`, `components/caged/CagedExplorer.tsx`).
+
+The header groups the pages by topic: **Chord Box Maker**, then menus for **Chords & Scales** (Triads & Inversions, the CAGED System, Barry Harris Diminished), **Exercises** (Piano for Guitar, Really Knowing the Song) and **Science & History** (the Harmonic Series, Physics of the Instrument, and A History of the Guitar), then **About**. On narrow screens it folds into a single Menu button. The home page opens with what the site is for and two starting points (Make a chord box, Start with triads), then lists its cards under the same groups. Both read from `components/site/siteMap.ts`, so a new page only needs adding there.
 
 Lesson pages follow one pattern: a short opening paragraph, then a shaded **Go to the … ↓** link that jumps straight to the page's tool (`components/site/JumpTo.tsx`: `JumpTo` for the link, `ToolAnchor` around the tool), then the background reading, the tool, and how to practise. Pages that start with their tool (Barry Harris, Piano Exercises) keep a short intro above it instead.
 
@@ -95,6 +97,7 @@ The Chord Box Maker has three tabs, and they all share the same current chord.
 | `lib/diagram.ts` | Pure function that turns a shape into an SVG string, used by both the preview and the downloads |
 | `lib/staff.ts` | Grand-staff renderer (clefs, ledger lines, accidentals drawn as SVG paths, so no music font is needed) |
 | `lib/barryHarris.ts` | Barry Harris scales, harmonised grips, the diminished family and contrary motion |
+| `lib/caged.ts` | CAGED shapes: positions up the neck, pivot notes, and 4ths within four frets |
 | `lib/pianoExercises.ts` | Piano exercises: close triads on a string set and least-movement progressions |
 | `lib/neckMap.ts` | Whole-neck map of chosen notes |
 | `lib/compose.ts` | Combines the box and staff into one SVG for preview and export |
